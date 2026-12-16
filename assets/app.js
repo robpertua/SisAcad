@@ -171,3 +171,30 @@
     });
   };
 })();
+
+  // Add each day's second editorial image within the lesson flow.
+  // This keeps the original hero and reminder artwork intact while avoiding side-by-side thumbnails.
+  window.addEventListener('DOMContentLoaded', () => {
+    const dayButton = document.getElementById('completeDayBtn');
+    const lessonBody = document.querySelector('.lesson-body');
+    if (!dayButton || !lessonBody || lessonBody.querySelector('.lesson-secondary-visual')) return;
+    const day = Number(dayButton.getAttribute('data-day'));
+    if (!Number.isInteger(day) || day < 1 || day > 60) return;
+
+    const figure = document.createElement('figure');
+    figure.className = 'lesson-secondary-visual';
+    const img = document.createElement('img');
+    img.src = '../assets/images/days/day-' + String(day).padStart(2, '0') + '-second.webp';
+    img.alt = 'Additional Day ' + day + ' lesson visual';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.onerror = () => figure.remove();
+    const caption = document.createElement('figcaption');
+    caption.textContent = 'Day ' + day + ' · Additional lesson visual';
+    figure.append(img, caption);
+
+    const headings = lessonBody.querySelectorAll('h2');
+    const placement = headings.length > 2 ? headings[2] : null;
+    if (placement) placement.before(figure);
+    else lessonBody.append(figure);
+  });

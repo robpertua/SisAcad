@@ -320,3 +320,42 @@ footer.site-footer {
 .academy-editorial-image{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);margin:18px 0 24px}
 .resource-thumb{display:block;width:calc(100% + 40px);max-width:none;height:auto;aspect-ratio:16/9;object-fit:cover;margin:-20px -20px 16px;border-radius:calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0}
 @media(max-width:560px){.resource-thumb{width:calc(100% + 34px);margin:-17px -17px 14px}}
+
+/* Lesson image layout: editorial spacing instead of side-by-side thumbnails */
+.lesson-secondary-visual {
+  width: min(100%, 620px);
+  margin: 30px auto 34px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-alt);
+  box-shadow: var(--shadow);
+}
+.lesson-secondary-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 680px;
+  object-fit: contain;
+  background: var(--surface-alt);
+}
+.lesson-secondary-visual figcaption {
+  padding: 9px 14px;
+  color: var(--text-muted);
+  font-size: .82rem;
+  letter-spacing: .02em;
+}
+.mood-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+}
+.mood-grid figure:first-child { width: 100%; }
+.mood-grid figure:last-child {
+  width: min(82%, 560px);
+  margin-left: auto;
+}
+@media (max-width: 560px) {
+  .lesson-secondary-visual { margin: 24px auto 28px; border-radius: 13px; }
+  .mood-grid { gap: 16px; }
+  .mood-grid figure:last-child { width: 88%; }
+}
