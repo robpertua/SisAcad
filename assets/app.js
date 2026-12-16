@@ -53,6 +53,34 @@
     if (fill) fill.style.width = pct + '%';
     if (label) label.textContent = `${list.length} of 60 Days Completed (${pct}%)`;
 
+    // Local Academy rank progression
+    const rankLabel = document.getElementById('rankLabel');
+    const rankProgressLabel = document.getElementById('rankProgressLabel');
+    const rankProgressFill = document.getElementById('rankProgressFill');
+    const ranks = [
+      { min: 0, name: 'Candidate' },
+      { min: 10, name: 'Initiate' },
+      { min: 20, name: 'Apprentice' },
+      { min: 35, name: 'Adept' },
+      { min: 50, name: 'Senior Trainee' },
+      { min: 60, name: 'Graduate' }
+    ];
+    const rankIndex = ranks.reduce((idx, rank, i) => list.length >= rank.min ? i : idx, 0);
+    const rank = ranks[rankIndex];
+    const nextRank = ranks[rankIndex + 1];
+    if (rankLabel) rankLabel.textContent = rank.name;
+    if (rankProgressLabel) {
+      rankProgressLabel.textContent = nextRank
+        ? `Next rank: ${nextRank.name} · ${nextRank.min - list.length} day${nextRank.min - list.length === 1 ? '' : 's'} to go`
+        : 'All 60 days completed';
+    }
+    if (rankProgressFill) {
+      const rangeStart = rank.min;
+      const rangeEnd = nextRank ? nextRank.min : 60;
+      const rankPct = nextRank ? Math.max(0, Math.min(100, ((list.length - rangeStart) / (rangeEnd - rangeStart)) * 100)) : 100;
+      rankProgressFill.style.width = rankPct + '%';
+    }
+
     // Update lesson button if on lesson page
     const dayBtn = document.getElementById('completeDayBtn');
     if (dayBtn) {
