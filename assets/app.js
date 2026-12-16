@@ -1,0 +1,145 @@
+
+(function() {
+  // Theme persistence
+  const savedTheme = localStorage.getItem('sa_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+
+  window.toggleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('sa_theme', next);
+  };
+
+  // Age verification gate
+  window.addEventListener('DOMContentLoaded', () => {
+    const gate = document.getElementById('ageGate');
+    if (gate && localStorage.getItem('sa_age_verified') === 'true') {
+      gate.classList.add('hidden');
+    }
+    updateProgressUI();
+  });
+
+  window.confirmAge = function() {
+    localStorage.setItem('sa_age_verified', 'true');
+    const gate = document.getElementById('ageGate');
+    if (gate) gate.classList.add('hidden');
+  };
+
+  // Progress tracking
+  window.getCompletedDays = function() {
+    try {
+      return JSON.parse(localStorage.getItem('sa_completed_days') || '[]');
+    } catch (e) { return []; }
+  };
+
+  window.toggleDayComplete = function(dayNum) {
+    let list = getCompletedDays();
+    if (list.includes(dayNum)) {
+      list = list.filter(d => d !== dayNum);
+    } else {
+      list.push(dayNum);
+      list.sort((a,b) => a - b);
+    }
+    localStorage.setItem('sa_completed_days', JSON.stringify(list));
+    updateProgressUI();
+  };
+
+  window.updateProgressUI = function() {
+    const list = getCompletedDays();
+    const pct = Math.round((list.length / 60) * 100);
+    const fill = document.getElementById('progressFill');
+    const label = document.getElementById('progressLabel');
+    if (fill) fill.style.width = pct + '%';
+    if (label) label.textContent = `${list.length} of 60 Days Completed (${pct}%)`;
+
+    // Update lesson button if on lesson page
+    const dayBtn = document.getElementById('completeDayBtn');
+    if (dayBtn) {
+      const d = parseInt(dayBtn.getAttribute('data-day'), 10);
+      if (list.includes(d)) {
+        dayBtn.textContent = '✓ Day ' + d + ' Completed (Click to Undo)';
+        dayBtn.style.background = 'var(--mint)';
+      } else {
+        dayBtn.textContent = 'Mark Day ' + d + ' as Obeyed & Complete';
+        dayBtn.style.background = '';
+      }
+    }
+
+    // Update index cards if on home/curriculum page
+    document.querySelectorAll('.day-card[data-day]').forEach(card => {
+      const d = parseInt(card.getAttribute('data-day'), 10);
+      const pill = card.querySelector('.status-pill');
+      if (list.includes(d)) {
+        card.classList.add('completed');
+        if (pill) { pill.textContent = 'Completed'; pill.className = 'status-pill done'; }
+      } else {
+        card.classList.remove('completed');
+        if (pill) { pill.textContent = 'Pending'; pill.className = 'status-pill pending'; }
+      }
+    });
+  };
+
+  // Private local journal per day
+  window.initJournal = function(dayNum) {
+    const area = document.getElementById('dayJournal');
+    const savedMsg = document.getElementById('journalSavedMsg');
+    if (!area) return;
+    area.value = localStorage.getItem('sa_journal_day_' + dayNum) || '';
+    area.addEventListener('input', () => {
+      localStorage.setItem('sa_journal_day_' + dayNum, area.value);
+      if (savedMsg) {
+        savedMsg.textContent = 'Saved privately in your browser.';
+        setTimeout(() => savedMsg.textContent = '', 2000);
+      }
+    });
+  };
+
+  // Continue button + streak
+  window.addEventListener('DOMContentLoaded', () => {
+    const done = getCompletedDays();
+    const btn = document.getElementById('continueBtn');
+    if (btn && done.length) {
+      const next = Math.min(60, Math.max(...done) + 1);
+      btn.href = 'days/day-' + String(next).padStart(2, '0') + '.html';
+      btn.textContent = 'Continue with Day ' + next;
+      btn.hidden = false;
+    }
+    const st = document.getElementById('streakLabel');
+    if (st && done.length) {
+      let run = 1, best = 1;
+      for (let i = 1; i < done.length; i++) { run = done[i] === done[i-1] + 1 ? run + 1 : 1; best = Math.max(best, run); }
+      st.textContent = 'Longest streak: ' + best + ' day' + (best > 1 ? 's' : '');
+    }
+  });
+
+  // Export / import progress and journals
+  window.exportProgress = function() {
+    const out = {completed: getCompletedDays(), journals: {}};
+    for (let i = 1; i <= 60; i++) { const v = localStorage.getItem('sa_journal_day_' + i); if (v) out.journals[i] = v; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], {type: 'application/json'}));
+    a.download = 'sissy-academy-progress.json'; a.click();
+  };
+  window.importProgress = function(input) {
+    const f = input.files && input.files[0]; if (!f) return;
+    f.text().then(t => {
+      try {
+        const o = JSON.parse(t);
+        if (Array.isArray(o.completed)) localStorage.setItem('sa_completed_days', JSON.stringify(o.completed.filter(n => Number.isInteger(n) && n >= 1 && n <= 60)));
+        Object.entries(o.journals || {}).forEach(([k, v]) => { if (+k >= 1 && +k <= 60) localStorage.setItem('sa_journal_day_' + k, String(v)); });
+        updateProgressUI(); location.reload();
+      } catch (e) { alert('That file is not a valid progress export.'); }
+    });
+  };
+
+  // Keyboard lesson navigation (left/right arrows)
+  window.initLessonNav = function(dayNum) {
+    document.addEventListener('keydown', e => {
+      if (/input|textarea/i.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+      const sel = e.key === 'ArrowLeft' ? '.lesson-nav a:first-child' : e.key === 'ArrowRight' ? '.lesson-nav a:last-child' : null;
+      const a = sel && document.querySelector(sel);
+      if (a) location.href = a.href;
+    });
+  };
+})();
