@@ -81,6 +81,10 @@
     </div>
     <div class="tracker-tools"><button class="btn btn-outline btn-sm" onclick="exportProgress()">Export progress</button> <label class="btn btn-outline btn-sm">Import progress<input type="file" accept="application/json" hidden onchange="importProgress(this)" /></label> <span id="streakLabel" class="muted-note"></span></div>
     <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+    <div class="rank-panel" aria-live="polite">
+      <div class="rank-top"><div><span class="rank-kicker">Current Academy Rank</span><strong id="rankLabel">Candidate</strong></div><span id="rankProgressLabel">Next rank: Initiate · 10 days</span></div>
+      <div class="rank-track"><span id="rankProgressFill"></span></div>
+    </div>
   </section>
 
   <section class="tracker-panel" aria-label="Interactive Academy Tools">
