@@ -171,119 +171,128 @@
     });
   };
 
-  // Advertising placements and provider adapter.
+  // Direct ad-network integration. Each supplied placement is isolated in its own labeled slot.
   function initSissyAds() {
     const config = window.SISSY_AD_CONFIG || {};
     if (!config.enabled) return;
-    const providerUrl = typeof config.providerScriptUrl === 'string' ? config.providerScriptUrl.trim() : '';
-    const hasProvider = Boolean(providerUrl && /^https:\/\//i.test(providerUrl));
-    const zones = config.zones || {};
 
-    function makeSlot(name, format, zoneId, extraClass) {
-      const slot = document.createElement('div');
-      slot.className = 'sa-ad-slot ' + (extraClass || '');
+    const main = document.querySelector('main');
+    const header = document.querySelector('.site-header');
+    const footer = document.querySelector('.site-footer');
+
+    function makeSlot(name, className) {
+      const slot = document.createElement('aside');
+      slot.className = 'sa-ad-slot ' + className;
       slot.dataset.adSlot = name;
       slot.setAttribute('aria-label', 'Advertisement');
       const label = document.createElement('span');
       label.className = 'sa-ad-label';
       label.textContent = 'Advertisement';
       slot.appendChild(label);
-
-      const mount = document.createElement('div');
-      mount.className = 'sa-ad-mount';
-      mount.dataset.adFormat = format;
-      slot.appendChild(mount);
-
-      if (hasProvider && zoneId) {
-        // Keep the slot mounted while the provider adapter loads.
-      } else if (config.showPlaceholders) {
-        const note = document.createElement('span');
-        note.className = 'sa-ad-placeholder';
-        note.textContent = format + ' · provider not configured';
-        mount.appendChild(note);
-      } else {
-        slot.hidden = true;
-      }
       return slot;
     }
 
-    const main = document.querySelector('main');
-    const header = document.querySelector('.site-header');
-    const footer = document.querySelector('.site-footer');
-    if (main && header && !document.querySelector('[data-ad-slot="leaderboard"]')) {
-      const top = makeSlot('leaderboard', 'responsive-leaderboard', zones.leaderboard, 'sa-ad-leaderboard');
-      header.insertAdjacentElement('afterend', top);
+    function addAtOptions(slot, key, width, height) {
+      const mount = document.createElement('div');
+      mount.className = 'sa-ad-mount';
+      mount.style.width = width + 'px';
+      mount.style.height = height + 'px';
+      slot.appendChild(mount);
+      const run = () => new Promise(resolve => {
+        window.atOptions = { key, format: 'iframe', height, width, params: {} };
+        const script = document.createElement('script');
+        script.dataset.cfasync = 'false';
+        script.async = false;
+        script.src = 'https://carwheelcn.com/22/' + encodeURIComponent(key);
+        script.onload = () => resolve();
+        script.onerror = () => resolve();
+        mount.appendChild(script);
+      });
+      window.__saAdQueue = (window.__saAdQueue || Promise.resolve()).then(run);
     }
 
-    if (main && !document.querySelector('[data-ad-slot="rectangle"]')) {
-      const rectangle = makeSlot('rectangle', '300x250', zones.rectangle, 'sa-ad-rectangle');
-      const lessonBody = main.querySelector('.lesson-body');
-      const content = lessonBody || main.querySelector('article') || main.querySelector('.resource-hub') || main;
+    if (main && header && !document.querySelector('[data-ad-slot="leaderboard"]')) {
+      const banner = makeSlot('leaderboard', 'sa-ad-leaderboard');
+      addAtOptions(banner, 'b949501a7617d345dc2701d47ab7cf39', 468, 60);
+      header.insertAdjacentElement('afterend', banner);
+    }
+
+    if (main && !document.querySelector('[data-ad-slot="skyscraper-600"]')) {
+      const skyscraper = makeSlot('skyscraper-600', 'sa-ad-skyscraper');
+      addAtOptions(skyscraper, 'e3def0b017c46f2216e05be0c5db91e8', 160, 600);
+      const content = main.querySelector('.lesson-body') || main.querySelector('article') || main;
       const headings = content.querySelectorAll('h2');
-      const insertionPoint = headings.length >= 2 ? headings[1] : null;
-      if (insertionPoint) insertionPoint.insertAdjacentElement('beforebegin', rectangle);
-      else content.appendChild(rectangle);
+      if (headings.length >= 2) headings[1].insertAdjacentElement('beforebegin', skyscraper);
+      else content.appendChild(skyscraper);
+    }
+
+    if (main && !document.querySelector('[data-ad-slot="skyscraper-300"]')) {
+      const medium = makeSlot('skyscraper-300', 'sa-ad-skyscraper');
+      addAtOptions(medium, '0ed561616d9ca401d4d20d14a3f01f6f', 160, 300);
+      const content = main.querySelector('.lesson-body') || main.querySelector('article') || main;
+      const headings = content.querySelectorAll('h2');
+      if (headings.length >= 4) headings[3].insertAdjacentElement('beforebegin', medium);
+      else content.appendChild(medium);
     }
 
     if (main && footer && !document.querySelector('[data-ad-slot="native"]')) {
-      const nativeSlot = makeSlot('native', 'native', zones.native, 'sa-ad-native');
+      const nativeSlot = makeSlot('native', 'sa-ad-native');
+      const mount = document.createElement('div');
+      mount.id = 'container-44e643f3da8e1de9eae785bcec8068ef';
+      mount.className = 'sa-ad-mount sa-native-mount';
+      nativeSlot.appendChild(mount);
+      const script = document.createElement('script');
+      script.async = true;
+      script.fetchPriority = 'high';
+      script.dataset.cfasync = 'false';
+      script.src = 'https://carwheelcn.com/21/44e643f3da8e1de9eae785bcec8068ef';
+      nativeSlot.appendChild(script);
       footer.insertAdjacentElement('beforebegin', nativeSlot);
     }
 
-    if (!hasProvider) return;
-    const loadProvider = () => new Promise(resolve => {
-      if (window.SissyAdsProvider) return resolve(true);
-      if (window.__sissyAdsProviderLoading) {
-        const wait = setInterval(() => {
-          if (window.SissyAdsProvider) { clearInterval(wait); resolve(true); }
-        }, 100);
-        setTimeout(() => { clearInterval(wait); resolve(Boolean(window.SissyAdsProvider)); }, 8000);
-        return;
-      }
-      window.__sissyAdsProviderLoading = true;
-      const script = document.createElement('script');
-      script.src = providerUrl;
-      script.async = true;
-      script.onload = () => resolve(Boolean(window.SissyAdsProvider));
-      script.onerror = () => resolve(false);
-      document.head.appendChild(script);
-    });
+    // Social bar: provider script supplied by the publisher dashboard.
+    if (config.socialBar?.enabled && !window.__saSocialBarLoaded) {
+      window.__saSocialBarLoaded = true;
+      const social = document.createElement('script');
+      social.async = true;
+      social.dataset.cfasync = 'false';
+      social.src = 'https://sufae.com/1/8fdf96fc1e9042dac197483bc338bf10';
+      document.body.appendChild(social);
+    }
 
-    loadProvider().then(ready => {
-      if (!ready) return;
-      document.querySelectorAll('.sa-ad-slot:not([hidden])').forEach(slot => {
-        const mount = slot.querySelector('.sa-ad-mount');
-        const format = mount && mount.dataset.adFormat;
-        const zone = zones[slot.dataset.adSlot];
-        if (mount && zone && typeof window.SissyAdsProvider.renderSlot === 'function') {
-          window.SissyAdsProvider.renderSlot({ element: mount, format, zoneId: zone, publisherId: config.publisherId || '' });
-        }
-      });
-      if (config.socialBar?.enabled && zones.socialBar &&
-          typeof window.SissyAdsProvider.initSocialBar === 'function') {
-        window.SissyAdsProvider.initSocialBar({ zoneId: zones.socialBar, publisherId: config.publisherId || '' });
-      }
+    // Popunder is loaded on a genuine gesture, at most once per browser per 24 hours.
+    if (config.popunder?.enabled && !window.__saPopunderArmed) {
+      window.__saPopunderArmed = true;
+      const hours = Math.max(1, Number(config.popunder.frequencyCapHours) || 24);
+      const key = 'sa_popunder_last_loaded';
+      const eligible = () => {
+        try { return Date.now() - Number(localStorage.getItem(key) || 0) >= hours * 3600000; }
+        catch (e) { return false; }
+      };
+      const activatePopunder = () => {
+        if (!eligible()) return;
+        try { localStorage.setItem(key, String(Date.now())); } catch (e) { return; }
+        const pop = document.createElement('script');
+        pop.async = true;
+        pop.dataset.cfasync = 'false';
+        pop.src = 'https://carwheelcn.com/14/72ed500a0f9f77d8f2a7a5915f8f3355';
+        document.body.appendChild(pop);
+      };
+      document.addEventListener('click', activatePopunder, { once: true, passive: true });
+      document.addEventListener('touchend', activatePopunder, { once: true, passive: true });
+    }
 
-      // Popunder: wait for a real visitor gesture and apply a per-browser frequency cap.
-      if (config.popunder?.enabled && zones.popunder &&
-          typeof window.SissyAdsProvider.initPopunder === 'function') {
-        const hours = Math.max(1, Number(config.popunder.frequencyCapHours) || 24);
-        const key = 'sa_popunder_last_shown';
-        const eligible = () => {
-          try { return Date.now() - Number(localStorage.getItem(key) || 0) >= hours * 3600000; }
-          catch (e) { return false; }
-        };
-        const activate = () => {
-          if (!eligible()) return;
-          try { localStorage.setItem(key, String(Date.now())); } catch (e) { return; }
-          window.SissyAdsProvider.initPopunder({
-            zoneId: zones.popunder, publisherId: config.publisherId || '', frequencyCapHours: hours
-          });
-        };
-        document.addEventListener('click', activate, { once: true, passive: true });
-        document.addEventListener('touchend', activate, { once: true, passive: true });
-      }
-    });
+    // Smart link is presented as an explicitly labeled sponsored link, never disguised as navigation.
+    if (footer && !document.querySelector('[data-ad-slot="smart-link"]')) {
+      const smart = makeSlot('smart-link', 'sa-ad-smart-link');
+      const link = document.createElement('a');
+      link.href = 'https://apiguinee.org/4/89b51587643b7de431b3966df5d280c9';
+      link.target = '_blank';
+      link.rel = 'sponsored noopener noreferrer';
+      link.textContent = 'Visit sponsored link';
+      smart.appendChild(link);
+      footer.insertAdjacentElement('beforebegin', smart);
+    }
   }
 
   // Load the separate configuration file relative to this app.js, regardless of page depth.

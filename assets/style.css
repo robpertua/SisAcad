@@ -417,3 +417,49 @@ footer.site-footer {
   .sa-ad-slot { width: calc(100% - 24px); }
   .sa-ad-leaderboard .sa-ad-mount { width: 100%; }
 }
+
+/* Publisher ad placements */
+.sa-ad-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: min(calc(100% - 28px), 980px);
+  margin: 22px auto;
+  padding: 7px;
+  overflow: hidden;
+  text-align: center;
+}
+.sa-ad-slot[hidden] { display: none !important; }
+.sa-ad-label {
+  display: block;
+  color: var(--text-muted);
+  font-size: .65rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.sa-ad-mount { display: block; max-width: 100%; overflow: hidden; }
+.sa-ad-mount iframe { max-width: 100%; border: 0; }
+.sa-ad-leaderboard { min-height: 82px; }
+.sa-ad-leaderboard .sa-ad-mount { width: 468px; height: 60px; }
+.sa-ad-skyscraper { width: 176px; min-height: 320px; }
+.sa-ad-skyscraper .sa-ad-mount { width: 160px; }
+.sa-ad-native { width: min(calc(100% - 28px), 760px); min-height: 110px; }
+.sa-native-mount { width: 100%; min-height: 90px; }
+.sa-ad-smart-link { width: auto; min-height: 0; }
+.sa-ad-smart-link a {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: .82rem;
+  text-decoration: underline;
+}
+@media (max-width: 560px) {
+  .sa-ad-leaderboard .sa-ad-mount { width: min(468px, calc(100vw - 44px)); }
+  .sa-ad-skyscraper { margin: 18px auto; }
+}
