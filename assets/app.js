@@ -209,8 +209,17 @@
         script.dataset.cfasync = 'false';
         script.async = false;
         script.src = 'https://carwheelcn.com/22/' + encodeURIComponent(key);
-        script.onload = () => resolve();
-        script.onerror = () => resolve();
+        script.onload = () => {
+          // Hide the reserved space when the network loads but returns no creative.
+          window.setTimeout(() => {
+            if (!mount.querySelector('iframe, ins, img, video')) slot.remove();
+          }, 15000);
+          resolve();
+        };
+        script.onerror = () => {
+          slot.remove();
+          resolve();
+        };
         mount.appendChild(script);
       });
       window.__saAdQueue = (window.__saAdQueue || Promise.resolve()).then(run);
@@ -232,7 +241,7 @@
         isDesktop ? 'sa-ad-skyscraper sa-ad-skyscraper-desktop' : 'sa-ad-skyscraper sa-ad-skyscraper-mobile');
       if (vertical) {
         if (isDesktop) addAtOptions(vertical, 'e3def0b017c46f2216e05be0c5db91e8', 160, 600);
-        else addAtOptions(vertical, '0ed561616d9ca401d4d20d14c3f01f6f', 160, 300);
+        else addAtOptions(vertical, '0ed561616d9ca401d4d20a14c3f01f6f', 160, 300);
         const content = main.querySelector('.lesson-body') || main.querySelector('article') ||
           main.querySelector('.resource-hub') || main;
         const headings = content.querySelectorAll('h2');
