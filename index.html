@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="theme-color" content="#d45b9b" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sissy Academy | Obey Me for 60 Days — Complete Training Program</title>
+  <meta name="description" content="Official Sissy Academy 60-day structured training program. Complete Days 1–60 across 5 progressive phases with local progress tracking and private journaling." />
+  <link rel="canonical" href="https://www.sissyacademy.online/" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:site_name" content="Sissy Academy" />
+  <meta property="og:title" content="Sissy Academy | Obey Me for 60 Days — Complete Training Program" />
+  <meta property="og:description" content="Official Sissy Academy 60-day structured training program. Complete Days 1–60 across 5 progressive phases with local progress tracking and private journaling." />
+  <meta property="og:url" content="https://www.sissyacademy.online/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://www.sissyacademy.online/assets/images/program-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sissy Academy | Obey Me for 60 Days — Complete Training Program" />
+  <meta name="twitter:description" content="Official Sissy Academy 60-day structured training program. Complete Days 1–60 across 5 progressive phases with local progress tracking and private journaling." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Obey Me for 60 Days: The Complete Sissy Training Program", "description": "A structured 60-day, 5-phase adult feminization and obedience training curriculum with daily lessons, progress tracking, and private local journaling.", "provider": {"@type": "Organization", "name": "Sissy Academy", "sameAs": "https://www.sissyacademy.online"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="ageGate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+    <div class="age-box">
+      <h2 id="ageTitle">Adults Only (18+)</h2>
+      <p>Sissy Academy contains adult erotic fantasy, roleplay, and consensual training themes intended strictly for individuals aged 18 and older.</p>
+      <div class="age-actions">
+        <button class="btn btn-primary" onclick="confirmAge()">I am 18+ — Enter Academy</button>
+        <a class="btn btn-outline" href="https://www.google.com">Exit</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <span>Sissy Academy</span>
+        <span class="brand-badge">60-Day Program</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="pages/program.html">60-Day Program</a>
+        <a href="pages/guides.html">Guides &amp; Rules</a>
+        <a href="pages/about.html">About</a>
+        <a href="pages/contact.html">Contact</a>
+        <button class="btn btn-outline btn-sm" onclick="toggleTheme()" aria-label="Toggle Dark Mode">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-eyebrow">Complete 60-Day Curriculum · Days 1–60</span>
+      <h1>Obey Me for 60 Days: Sissy Academy</h1>
+      <p class="lead">Structured, escalating daily lessons across five distinct phases. Track your completion locally, journal in private, and follow every command from Day 1 to Day 60.</p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a class="btn btn-primary" href="days/day-01.html">Start Day 1 Training →</a>
+        <a class="btn btn-outline" href="pages/program.html">Read Program Rules</a>
+        <a class="btn btn-outline" id="continueBtn" href="days/day-01.html" hidden>Continue where you left off</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <img src="assets/images/program-cover.jpg" alt="Obey Me for 60 Days: The Complete Sissy Training Program" />
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <section class="tracker-panel" aria-label="Training Progress">
+    <div class="tracker-top">
+      <strong style="color:var(--plum-dark);">Your 60-Day Obedience Progress</strong>
+      <span id="progressLabel" style="font-weight:700; color:var(--rose);">0 of 60 Days Completed (0%)</span>
+    </div>
+    <div class="tracker-tools"><button class="btn btn-outline btn-sm" onclick="exportProgress()">Export progress</button> <label class="btn btn-outline btn-sm">Import progress<input type="file" accept="application/json" hidden onchange="importProgress(this)" /></label> <span id="streakLabel" class="muted-note"></span></div>
+    <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+  </section>
+
+  <section aria-label="Curriculum Directory">
+    <div class="controls">
+      <input type="search" id="daySearch" class="search-input" placeholder="Search days by title, rule, or keyword (e.g. 'denial', 'mirror', 'Day 30')..." oninput="filterDays()" />
+      <div class="phase-tabs" role="tablist">
+        <button class="tab-btn active" onclick="setPhase('all', this)">All 60 Days</button>
+        <button class="tab-btn" onclick="setPhase('1', this)">Phase 1 (1–10)</button>
+        <button class="tab-btn" onclick="setPhase('2', this)">Phase 2 (11–20)</button>
+        <button class="tab-btn" onclick="setPhase('3', this)">Phase 3 (21–35)</button>
+        <button class="tab-btn" onclick="setPhase('4', this)">Phase 4 (36–50)</button>
+        <button class="tab-btn" onclick="setPhase('5', this)">Phase 5 (51–60)</button>
+      </div>
+    </div>
+
+    <div class="day-grid" id="dayGrid">
+      
+    <article class="day-card" data-day="1" data-phase="1" data-search="1 admit what you are today you stop pretending this is just a fantasy you can close whenever you want. you are here because something inside you already knows the truth. today you will stop arguing with it. today’s object">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-01-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 1 · Day 1</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-01.html">Day 1: Admit What You Are</a></h3>
+        <p>Today you stop pretending this is just a fantasy you can close whenever you want. You are here because something in...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-01.html">Open Day 1 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="2" data-phase="1" data-search="2 wear it like you mean it yesterday you admitted it. today you prove it was not a performance. most people complete day 1 and then quietly slide back into old habits by the next evening. you will not be one of them. today’s ob">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-02-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 1 · Day 2</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-02.html">Day 2: Wear It Like You Mean It</a></h3>
+        <p>Yesterday you admitted it. Today you prove it was not a performance. Most people complete Day 1 and then quietly sl...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-02.html">Open Day 2 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="3" data-phase="1" data-search="3 look at what you’re becoming you have admitted it. you have worn it. today you will look at it. most trainees avoid their own reflection once the training starts. you will not be allowed that comfort. today’s objective complete a">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-03-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 1 · Day 3</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-03.html">Day 3: Look at What You’re Becoming</a></h3>
+        <p>You have admitted it. You have worn it. Today you will look at it. Most trainees avoid their own reflection once th...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-03.html">Open Day 3 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="4" data-phase="1" data-search="4 soften your voice the way you speak to yourself still belongs to the old identity. today that starts to change. today’s objective practice softened self-talk record or write a short obedience statement in a softer tone">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-04-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 1 · Day 4</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-04.html">Day 4: Soften Your Voice</a></h3>
+        <p>The way you speak to yourself still belongs to the old identity. Today that starts to change. Today’s Objective Pra...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-04.html">Open Day 4 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="5" data-phase="1" data-search="5 move like you belong on your knees how you hold your body still says “man trying on a role.” today we begin correcting that. today’s objective practice submissive posture add one physical reminder throughout the day maintain all previo">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-05-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 1 · Day 5</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-05.html">Day 5: Move Like You Belong on Your Knees</a></h3>
+        <p>How you hold your body still says “man trying on a role.” Today we begin correcting that. Today’s Objective Practic...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-05.html">Open Day 5 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="6" data-phase="1" data-search="6 first taste of denial until now the training has been about clothing, speech, and posture. today we touch the part of you that wants relief. today’s objective practice controlled edging without release pair the denial with">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-06-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 1 · Day 6</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-06.html">Day 6: First Taste of Denial</a></h3>
+        <p>Until now the training has been about clothing, speech, and posture. Today we touch the part of you that wants reli...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-06.html">Open Day 6 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="7" data-phase="1" data-search="7 first week confession one week. most people have already quit or started lying to themselves by now. you are still here. today you will prove it on paper. today’s objective write a full confession of the first seven days r">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-07-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 1 · Day 7</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-07.html">Day 7: First Week Confession</a></h3>
+        <p>One week. Most people have already quit or started lying to themselves by now. You are still here. Today you will p...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-07.html">Open Day 7 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="8" data-phase="1" data-search="8 strengthen the ritual your daily ritual is still too easy to skip. today we make it heavier. today’s objective expand the daily ritual perform it with full attention maintain every base rule instruction 1 — ritual expansio">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-08-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 1 · Day 8</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-08.html">Day 8: Strengthen the Ritual</a></h3>
+        <p>Your daily ritual is still too easy to skip. Today we make it heavier. Today’s Objective Expand the daily ritual Pe...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-08.html">Open Day 8 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="9" data-phase="1" data-search="9 one more feminine detail underwear alone is no longer enough. today you add one more visible (to you) feminine detail. today’s objective introduce one new feminizing element keep it present for most of the day maintain all ex">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-09-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 1 · Day 9</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-09.html">Day 9: One More Feminine Detail</a></h3>
+        <p>Underwear alone is no longer enough. Today you add one more visible (to you) feminine detail. Today’s Objective Int...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-09.html">Open Day 9 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="10" data-phase="1" data-search="10 phase 1 lock-in phase 1 ends today. you will not move forward until you complete a full combined day and lock it in writing. today’s objective run every major rule from days 1–9 in one day write a phase 1 lock-in sta">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-10-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 1 · Day 10</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-10.html">Day 10: Phase 1 Lock-In</a></h3>
+        <p>Phase 1 ends today. You will not move forward until you complete a full combined day and lock it in writing. Today’...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-10.html">Open Day 10 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="11" data-phase="2" data-search="11 no more easy days phase 2 begins. the first ten days were foundation. they were also the easiest you will get. from this point forward the training stops asking politely. you have already admitted what you are. you hav">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-11-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 2 · Day 11</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-11.html">Day 11: No More Easy Days</a></h3>
+        <p>Phase 2 begins. The first ten days were foundation. They were also the easiest you will get. From this point forwar...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-11.html">Open Day 11 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="12" data-phase="2" data-search="12 service begins a sissy who only focuses on how she looks and feels is still self-centered. today we begin correcting that. service is not optional decoration. it is part of the identity being built. today’s objectiv">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-12-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 2 · Day 12</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-12.html">Day 12: Service Begins</a></h3>
+        <p>A sissy who only focuses on how she looks and feels is still self-centered. Today we begin correcting that. Service...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-12.html">Open Day 12 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="13" data-phase="2" data-search="13 the voice gets softer, the rules get harder your internal voice still argues. today we make that argument more expensive. today’s objective extended softened-speech practice catch and correct every normal-tone training thought full elevated pro">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-13-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 2 · Day 13</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-13.html">Day 13: The Voice Gets Softer, The Rules Get Harder</a></h3>
+        <p>Your internal voice still argues. Today we make that argument more expensive. Today’s Objective Extended softened-s...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-13.html">Open Day 13 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="14" data-phase="2" data-search="14 denial with consequences two weeks. you have stayed denied for multiple days already. today the rule tightens and the consequence becomes clearer. today’s objective strict denial with limited, controlled teasing only immediat">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-14-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 2 · Day 14</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-14.html">Day 14: Denial With Consequences</a></h3>
+        <p>Two weeks. You have stayed denied for multiple days already. Today the rule tightens and the consequence becomes cl...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-14.html">Open Day 14 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="15" data-phase="2" data-search="15 mid-phase check halfway through phase 2. today is not a rest day. it is an inspection. today’s objective full written review of days 11–14 identify every place you softened the rules re-commit under the elevated stan">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-15-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 2 · Day 15</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-15.html">Day 15: Mid-Phase Check</a></h3>
+        <p>Halfway through Phase 2. Today is not a rest day. It is an inspection. Today’s Objective Full written review of Day...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-15.html">Open Day 15 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="16" data-phase="2" data-search="16 the graceful walk phase 2 continues. how you move across a room reveals whether you are still holding onto masculine stiffness. today’s objective practice narrow-stride feminine walking for 10 minutes maintain continuo">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-16-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 2 · Day 16</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-16.html">Day 16: The Graceful Walk</a></h3>
+        <p>Phase 2 continues. How you move across a room reveals whether you are still holding onto masculine stiffness. Today...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-16.html">Open Day 16 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="17" data-phase="2" data-search="17 surrendering control of the clock resistance loves to negotiate schedules. today you obey on command, not when it feels convenient. today’s objective set three random compliance alarms drop distractions immediately when signaled maint">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-17-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 2 · Day 17</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-17.html">Day 17: Surrendering Control of the Clock</a></h3>
+        <p>Resistance loves to negotiate schedules. Today you obey on command, not when it feels convenient. Today’s Objective...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-17.html">Open Day 17 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="18" data-phase="2" data-search="18 aesthetic devotion true feminization requires consistent care for skin, softness, and presentation—not occasional effort. today’s objective complete a dedicated skincare and grooming ritual add a lingering feminine scen">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-18-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 2 · Day 18</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-18.html">Day 18: Aesthetic Devotion</a></h3>
+        <p>True feminization requires consistent care for skin, softness, and presentation—not occasional effort. Today’s Obje...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-18.html">Open Day 18 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="19" data-phase="2" data-search="19 silent obedience complaints—even unspoken ones—keep your old ego alive. today you silence all internal pushback. today’s objective eliminate all complaining thoughts for 24 hours replace every hesitation with an affir">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-19-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 2 · Day 19</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-19.html">Day 19: Silent Obedience</a></h3>
+        <p>Complaints—even unspoken ones—keep your old ego alive. Today you silence all internal pushback. Today’s Objective E...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-19.html">Open Day 19 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="20" data-phase="2" data-search="20 phase 2 lock-in day 20 of 60. phase 2 concludes tonight. you do not advance to phase 3 until your record is signed and sealed. today’s objective execute every phase 2 requirement flawlessly write a comprehensive phas">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-20-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 2 · Day 20</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-20.html">Day 20: Phase 2 Lock-In</a></h3>
+        <p>Day 20 of 60. Phase 2 concludes tonight. You do not advance to Phase 3 until your record is signed and sealed. Toda...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-20.html">Open Day 20 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="21" data-phase="3" data-search="21 welcome to phase 3: living the standard phase 3 begins. feminization is no longer an isolated evening exercise—it becomes your baseline state. today’s objective upgrade to 14-hour continuous feminine wear establish morning and evening mirro">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-21-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 3 · Day 21</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-21.html">Day 21: Welcome to Phase 3: Living the Standard</a></h3>
+        <p>Phase 3 begins. Feminization is no longer an isolated evening exercise—it becomes your baseline state. Today’s Obje...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-21.html">Open Day 21 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="22" data-phase="3" data-search="22 etiquette & delicate hands masculine body language is loud and sprawling. today you retrain your hands, gestures, and seated space. today’s objective practice compact, graceful seated posture all day eliminate abrupt or heavy h">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-22-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 3 · Day 22</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-22.html">Day 22: Etiquette & Delicate Hands</a></h3>
+        <p>Masculine body language is loud and sprawling. Today you retrain your hands, gestures, and seated space. Today’s Ob...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-22.html">Open Day 22 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="23" data-phase="3" data-search="23 the collar of discipline even without a physical collar around your neck, your mind must wear the weight of ownership every waking hour. today’s objective adopt a discreet physical token of submission perform three hourly che">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-23-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 3 · Day 23</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-23.html">Day 23: The Collar of Discipline</a></h3>
+        <p>Even without a physical collar around your neck, your mind must wear the weight of ownership every waking hour. Tod...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-23.html">Open Day 23 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="24" data-phase="3" data-search="24 vocal melodic shift your voice carries your identity. today you refine cadence, pacing, and softness until your old register feels foreign. today’s objective complete a 10-minute vocal reading exercise eliminate harsh vo">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-24-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 3 · Day 24</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-24.html">Day 24: Vocal Melodic Shift</a></h3>
+        <p>Your voice carries your identity. Today you refine cadence, pacing, and softness until your old register feels fore...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-24.html">Open Day 24 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="25" data-phase="3" data-search="25 endurance under denial at day 25, frustration is a tool. you do not run from ache—you let it sharpen your focus and obedience. today’s objective complete a controlled edge without release channel frustration directly into s">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-25-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 3 · Day 25</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-25.html">Day 25: Endurance Under Denial</a></h3>
+        <p>At Day 25, frustration is a tool. You do not run from ache—you let it sharpen your focus and obedience. Today’s Obj...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-25.html">Open Day 25 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="26" data-phase="3" data-search="26 wardrobe & layering today you deepen your tactile immersion by layering feminine fabrics beneath your normal routine. today’s objective wear two distinct feminine layers for 14+ hours journal on tactile awareness maintai">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-26-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 3 · Day 26</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-26.html">Day 26: Wardrobe & Layering</a></h3>
+        <p>Today you deepen your tactile immersion by layering feminine fabrics beneath your normal routine. Today’s Objective...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-26.html">Open Day 26 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="27" data-phase="3" data-search="27 humility & correction pride is the last defense of the old self. today you confront your excuses directly on paper. today’s objective list your top five rationalizations write a corrective rule for each maintain phase 3 pr">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-27-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 3 · Day 27</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-27.html">Day 27: Humility & Correction</a></h3>
+        <p>Pride is the last defense of the old self. Today you confront your excuses directly on paper. Today’s Objective Lis...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-27.html">Open Day 27 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="28" data-phase="3" data-search="28 four-week milestone audit twenty-eight days—four full weeks. half of the entire 60-day journey is nearly within reach. today’s objective audit your 4-week transformation verify zero slippage on core rules maintain phase 3 prot">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-28-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 3 · Day 28</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-28.html">Day 28: Four-Week Milestone Audit</a></h3>
+        <p>Twenty-eight days—four full weeks. Half of the entire 60-day journey is nearly within reach. Today’s Objective Audi...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-28.html">Open Day 28 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="29" data-phase="3" data-search="29 devotional service service today is performed with heightened care, slowness, and complete absence of resentment. today’s objective complete four deliberate acts of service pair each with a kneeling acknowledgment maint">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-29-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 3 · Day 29</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-29.html">Day 29: Devotional Service</a></h3>
+        <p>Service today is performed with heightened care, slowness, and complete absence of resentment. Today’s Objective Co...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-29.html">Open Day 29 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="30" data-phase="3" data-search="30 the halfway crucible day 30 of 60. exact midpoint. today tests whether you deserve to enter the second half of the program. today’s objective complete an intensive combined midpoint protocol sign the halfway crucible decl">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-30-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 3 · Day 30</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-30.html">Day 30: The Halfway Crucible</a></h3>
+        <p>Day 30 of 60. Exact midpoint. Today tests whether you deserve to enter the second half of the program. Today’s Obje...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-30.html">Open Day 30 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="31" data-phase="3" data-search="31 entering the deep rewiring day 31 begins the second half of your 60-day transformation. now we move from compliance to automatic reflex. today’s objective establish instant posture and voice reflexes maintain 15-hour wear stand">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-31-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 3 · Day 31</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-31.html">Day 31: Entering the Deep Rewiring</a></h3>
+        <p>Day 31 begins the second half of your 60-day transformation. Now we move from compliance to automatic reflex. Today...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-31.html">Open Day 31 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="32" data-phase="3" data-search="32 mirror acceptance & gaze look deeply at your reflection until every trace of awkwardness gives way to quiet recognition. today’s objective complete a 4-minute uninterrupted mirror gaze speak affirmations of feminine identity ">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-32-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 3 · Day 32</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-32.html">Day 32: Mirror Acceptance & Gaze</a></h3>
+        <p>Look deeply at your reflection until every trace of awkwardness gives way to quiet recognition. Today’s Objective C...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-32.html">Open Day 32 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="33" data-phase="3" data-search="33 poise under pressure anyone can seem graceful when relaxed. today you maintain feminine composure while completing demanding tasks. today’s objective perform physical chores with deliberate grace maintain softened breathi">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-33-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 3 · Day 33</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-33.html">Day 33: Poise Under Pressure</a></h3>
+        <p>Anyone can seem graceful when relaxed. Today you maintain feminine composure while completing demanding tasks. Toda...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-33.html">Open Day 33 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="34" data-phase="3" data-search="34 mental chastity & focus chastity is not merely physical restraint—it is refusing to let lust distract you from your duties. today’s objective practice immediate mental redirection zero edging permitted today complete evening">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-34-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 3 · Day 34</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-34.html">Day 34: Mental Chastity & Focus</a></h3>
+        <p>Chastity is not merely physical restraint—it is refusing to let lust distract you from your duties. Today’s Objecti...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-34.html">Open Day 34 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="35" data-phase="3" data-search="35 phase 3 lock-in day 35 of 60. phase 3 closes tonight. you are now more than halfway through the complete academy curriculum. today’s objective complete full phase 3 verification write and sign phase 3 lock-in prepare">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-35-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 3 · Day 35</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-35.html">Day 35: Phase 3 Lock-In</a></h3>
+        <p>Day 35 of 60. Phase 3 closes tonight. You are now more than halfway through the complete Academy curriculum. Today’...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-35.html">Open Day 35 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="36" data-phase="4" data-search="36 phase 4 begins: conditioned surrender day 36 of 60. phase 4 strips away the remaining gap between instruction and automatic desire. today’s objective step up to 16-hour daily feminine wear establish three daily kneeling checkpoints mainta">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-36-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 4 · Day 36</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-36.html">Day 36: Phase 4 Begins: Conditioned Surrender</a></h3>
+        <p>Day 36 of 60. Phase 4 strips away the remaining gap between instruction and automatic desire. Today’s Objective Ste...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-36.html">Open Day 36 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="37" data-phase="4" data-search="37 refining the feminine silhouette today focuses on intentional presentation—caring for posture, waist awareness, and visual harmony. today’s objective wear a flattering feminine ensemble in privacy practice mirror posture and turns ma">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-37-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 4 · Day 37</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-37.html">Day 37: Refining the Feminine Silhouette</a></h3>
+        <p>Today focuses on intentional presentation—caring for posture, waist awareness, and visual harmony. Today’s Objectiv...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-37.html">Open Day 37 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="38" data-phase="4" data-search="38 the submissive inner monologue by day 38, your internal thoughts should naturally address yourself as the trainee being shaped. today’s objective eliminate all masculine self-framing journal in the submissive third/first-person voi">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-38-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 4 · Day 38</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-38.html">Day 38: The Submissive Inner Monologue</a></h3>
+        <p>By Day 38, your internal thoughts should naturally address yourself as the trainee being shaped. Today’s Objective ...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-38.html">Open Day 38 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="39" data-phase="4" data-search="39 denial as fuel extended denial sharpens sensitivity and deepens compliance. today you embrace the ache without seeking escape. today’s objective complete one strictly timed 5-minute edge follow with 5 minutes of sil">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-39-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 4 · Day 39</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-39.html">Day 39: Denial as Fuel</a></h3>
+        <p>Extended denial sharpens sensitivity and deepens compliance. Today you embrace the ache without seeking escape. Tod...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-39.html">Open Day 39 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="40" data-phase="4" data-search="40 forty days of discipline day 40 of 60. two-thirds of the entire program is behind you. few ever reach this level of consistency. today’s objective conduct a 40-day milestone audit renew all core vows in writing execute an ele">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-40-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 4 · Day 40</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-40.html">Day 40: Forty Days of Discipline</a></h3>
+        <p>Day 40 of 60. Two-thirds of the entire program is behind you. Few ever reach this level of consistency. Today’s Obj...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-40.html">Open Day 40 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="41" data-phase="4" data-search="41 effortless etiquette today every movement—walking, sitting, reaching, speaking—is performed at half your old speed and twice the grace. today’s objective practice unhurried, graceful movement all day complete a 5-minute p">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-41-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 4 · Day 41</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-41.html">Day 41: Effortless Etiquette</a></h3>
+        <p>Today every movement—walking, sitting, reaching, speaking—is performed at half your old speed and twice the grace. ...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-41.html">Open Day 41 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="42" data-phase="4" data-search="42 six weeks unbroken forty-two days—six full weeks. your daily rituals are now deeply carved pathways in your routine. today’s objective expand evening ritual to six full minutes review all handwritten lock-ins from days ">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-42-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 4 · Day 42</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-42.html">Day 42: Six Weeks Unbroken</a></h3>
+        <p>Forty-two days—six full weeks. Your daily rituals are now deeply carved pathways in your routine. Today’s Objective...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-42.html">Open Day 42 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="43" data-phase="4" data-search="43 service without recognition true service seeks no applause. today you perform useful, meticulous acts in complete silence. today’s objective complete four silent acts of service zero seeking of credit or mention maintain phase 4">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-43-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 4 · Day 43</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-43.html">Day 43: Service Without Recognition</a></h3>
+        <p>True service seeks no applause. Today you perform useful, meticulous acts in complete silence. Today’s Objective Co...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-43.html">Open Day 43 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="44" data-phase="4" data-search="44 sensory feminization immerse all five senses in softness, calm, and feminine order throughout today’s routine. today’s objective curate a calm, feminine private environment complete a 15-minute relaxation and posture sess">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-44-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 4 · Day 44</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-44.html">Day 44: Sensory Feminization</a></h3>
+        <p>Immerse all five senses in softness, calm, and feminine order throughout today’s routine. Today’s Objective Curate ...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-44.html">Open Day 44 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="45" data-phase="4" data-search="45 the three-quarter mark day 45 of 60. forty-five days complete. only fifteen days remain in the academy curriculum. today’s objective complete a 45-day accountability audit zero edging permitted today maintain full phase 4 p">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-45-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 4 · Day 45</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-45.html">Day 45: The Three-Quarter Mark</a></h3>
+        <p>Day 45 of 60. Forty-five days complete. Only fifteen days remain in the Academy curriculum. Today’s Objective Compl...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-45.html">Open Day 45 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="46" data-phase="4" data-search="46 unshakable composure test your conditioning against boredom, stress, or impatience without dropping a single feminine habit. today’s objective maintain softened speech under stress perform three posture resets maintain ph">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-46-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 4 · Day 46</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-46.html">Day 46: Unshakable Composure</a></h3>
+        <p>Test your conditioning against boredom, stress, or impatience without dropping a single feminine habit. Today’s Obj...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-46.html">Open Day 46 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="47" data-phase="4" data-search="47 deep mirror truth stand before your reflection with complete honesty—no hiding, no excuses, full acceptance. today’s objective five-minute mirror session with vocal affirmations write a letter to your day 1 self mainta">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-47-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 4 · Day 47</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-47.html">Day 47: Deep Mirror Truth</a></h3>
+        <p>Stand before your reflection with complete honesty—no hiding, no excuses, full acceptance. Today’s Objective Five-m...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-47.html">Open Day 47 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="48" data-phase="4" data-search="48 endurance test a focused test of physical poise, extended kneeling, and mental stillness. today’s objective complete an 8-minute continuous kneeling session maintain 16-hour layered wear maintain strict denial instr">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-48-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 4 · Day 48</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-48.html">Day 48: Endurance Test</a></h3>
+        <p>A focused test of physical poise, extended kneeling, and mental stillness. Today’s Objective Complete an 8-minute c...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-48.html">Open Day 48 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="49" data-phase="4" data-search="49 preparing for the final stretch day 49 of 60. tomorrow phase 4 locks, opening the final ten-day crucible of the academy. today’s objective audit all phase 4 habits tidy and prepare your ritual space maintain phase 4 protocol instruc">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-49-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 4 · Day 49</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-49.html">Day 49: Preparing for the Final Stretch</a></h3>
+        <p>Day 49 of 60. Tomorrow Phase 4 locks, opening the final ten-day crucible of the Academy. Today’s Objective Audit al...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-49.html">Open Day 49 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="50" data-phase="4" data-search="50 phase 4 lock-in day 50 of 60. fifty consecutive days. phase 4 locks tonight; only the ten days of phase 5 stand between you and graduation. today’s objective execute full phase 4 protocol without flaw write a compreh">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-50-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 4 · Day 50</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-50.html">Day 50: Phase 4 Lock-In</a></h3>
+        <p>Day 50 of 60. Fifty consecutive days. Phase 4 locks tonight; only the ten days of Phase 5 stand between you and gra...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-50.html">Open Day 50 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="51" data-phase="5" data-search="51 phase 5 begins: permanent identity day 51 of 60. welcome to phase 5. these final ten days solidify everything you have built into permanent habit. today’s objective adopt 18-hour daily feminine wear perform morning and evening kneeling">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-51-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 5 · Day 51</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-51.html">Day 51: Phase 5 Begins: Permanent Identity</a></h3>
+        <p>Day 51 of 60. Welcome to Phase 5. These final ten days solidify everything you have built into permanent habit. Tod...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-51.html">Open Day 51 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="52" data-phase="5" data-search="52 refined grace in every detail polish every aspect of your daily presentation—posture, skincare, scent, voice, and calm demeanor. today’s objective complete full grooming and scent ritual maintain flawless seated and standing postu">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-52-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 5 · Day 52</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-52.html">Day 52: Refined Grace in Every Detail</a></h3>
+        <p>Polish every aspect of your daily presentation—posture, skincare, scent, voice, and calm demeanor. Today’s Objectiv...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-52.html">Open Day 52 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="53" data-phase="5" data-search="53 complete vocal ownership your softened, measured inner and outer cadence is now effortless. today’s objective complete a 10-minute vocal reading & affirmation session zero lapses in inner speech maintain phase 5 protocol inst">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-53-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 5 · Day 53</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-53.html">Day 53: Complete Vocal Ownership</a></h3>
+        <p>Your softened, measured inner and outer cadence is now effortless. Today’s Objective Complete a 10-minute vocal rea...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-53.html">Open Day 53 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="54" data-phase="5" data-search="54 deep denial devotion eight days from graduation. denial is now a calm, grounding baseline rather than a struggle. today’s objective strict zero-edge discipline today channel energy into thorough service maintain phase 5 p">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-54-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 5 · Day 54</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-54.html">Day 54: Deep Denial Devotion</a></h3>
+        <p>Eight days from graduation. Denial is now a calm, grounding baseline rather than a struggle. Today’s Objective Stri...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-54.html">Open Day 54 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="55" data-phase="5" data-search="55 five days to graduation day 55 of 60. five days remain. today you audit your entire journey and tighten any remaining loose thread. today’s objective write a 55-day comprehensive review verify 100% compliance across all rule">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-55-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 5 · Day 55</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-55.html">Day 55: Five Days to Graduation</a></h3>
+        <p>Day 55 of 60. Five days remain. Today you audit your entire journey and tighten any remaining loose thread. Today’s...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-55.html">Open Day 55 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="56" data-phase="5" data-search="56 eight weeks complete fifty-six days—eight full weeks of unbroken structure, feminization, and obedience. today’s objective perform a 7-minute mirror & kneeling ritual affirm lifelong daily habits maintain phase 5 protocol">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-56-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 5 · Day 56</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-56.html">Day 56: Eight Weeks Complete</a></h3>
+        <p>Fifty-six days—eight full weeks of unbroken structure, feminization, and obedience. Today’s Objective Perform a 7-m...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-56.html">Open Day 56 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="57" data-phase="5" data-search="57 heart of service three days remain. dedicate today to quiet, joyful usefulness and complete humility. today’s objective complete four deliberate acts of service write a gratitude reflection maintain phase 5 protocol i">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-57-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 5 · Day 57</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-57.html">Day 57: Heart of Service</a></h3>
+        <p>Three days remain. Dedicate today to quiet, joyful usefulness and complete humility. Today’s Objective Complete fou...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-57.html">Open Day 57 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="58" data-phase="5" data-search="58 total surrender two days remain. release every lingering trace of the old identity that walked in on day 1. today’s objective perform a symbolic farewell to your old self complete a 10-minute silent kneeling reflecti">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-58-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 5 · Day 58</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-58.html">Day 58: Total Surrender</a></h3>
+        <p>Two days remain. Release every lingering trace of the old identity that walked in on Day 1. Today’s Objective Perfo...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-58.html">Open Day 58 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="59" data-phase="5" data-search="59 eve of graduation day 59 of 60. tomorrow is day 60. today is a day of strict preparation, cleanliness, and calm readiness. today’s objective prepare your graduation attire and journal strict zero-edge discipline mainta">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-59-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 5 · Day 59</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-59.html">Day 59: Eve of Graduation</a></h3>
+        <p>Day 59 of 60. Tomorrow is Day 60. Today is a day of strict preparation, cleanliness, and calm readiness. Today’s Ob...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-59.html">Open Day 59 Lesson →</a>
+    </article>
+    <article class="day-card" data-day="60" data-phase="5" data-search="60 graduation: the permanent sissy day 60 of 60. you obeyed. you endured. you transformed. today you seal your graduation and step into permanent life beyond the 60 days. today’s objective complete the grand graduation protocol write a">
+      <img class="card-thumb" loading="lazy" decoding="async" width="1600" height="900" src="assets/images/days/day-60-hero.svg" alt="" />
+      <div>
+        <div class="card-meta">
+          <span>Phase 5 · Day 60</span>
+          <span class="status-pill pending">Pending</span>
+        </div>
+        <h3><a href="days/day-60.html">Day 60: Graduation: The Permanent Sissy</a></h3>
+        <p>Day 60 of 60. You obeyed. You endured. You transformed. Today you seal your graduation and step into permanent life...</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="days/day-60.html">Open Day 60 Lesson →</a>
+    </article>
+    </div>
+  </section>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Sissy Academy</strong> — <em>Obey. Train. Become.</em><br />
+        <span>18+ Adult Consensual Fantasy &amp; Structured 60-Day Training.</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">All 60 Days</a>
+        <a href="pages/program.html">Program Overview</a>
+        <a href="pages/guides.html">Guides</a>
+        <a href="pages/about.html">About</a>
+        <a href="pages/privacy-policy.html">Privacy Policy</a>
+        <a href="pages/disclaimer.html">Disclaimer</a>
+        <a href="pages/contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+  
+<script>
+let currentPhase = 'all';
+function setPhase(phase, btn) {
+  currentPhase = phase;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filterDays();
+}
+function filterDays() {
+  const q = (document.getElementById('daySearch').value || '').toLowerCase().trim();
+  document.querySelectorAll('.day-card').forEach(card => {
+    const p = card.getAttribute('data-phase');
+    const s = card.getAttribute('data-search');
+    const matchPhase = (currentPhase === 'all' || p === currentPhase);
+    const matchQuery = (!q || s.includes(q));
+    card.style.display = (matchPhase && matchQuery) ? 'flex' : 'none';
+  });
+}
+</script>
+
+</body>
+</html>
