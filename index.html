@@ -44,6 +44,7 @@
         <a href="index.html">Home</a>
         <a href="pages/program.html">60-Day Program</a>
         <a href="pages/guides.html">Guides &amp; Rules</a>
+        <a href="pages/quizzes.html">Quizzes &amp; Tools</a>
         <a href="pages/about.html">About</a>
         <a href="pages/contact.html">Contact</a>
         <button class="btn btn-outline btn-sm" onclick="toggleTheme()" aria-label="Toggle Dark Mode">Theme</button>
@@ -79,6 +80,12 @@
     </div>
     <div class="tracker-tools"><button class="btn btn-outline btn-sm" onclick="exportProgress()">Export progress</button> <label class="btn btn-outline btn-sm">Import progress<input type="file" accept="application/json" hidden onchange="importProgress(this)" /></label> <span id="streakLabel" class="muted-note"></span></div>
     <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+  </section>
+
+  <section class="tracker-panel" aria-label="Interactive Academy Tools">
+    <div class="tracker-top"><strong style="color:var(--plum-dark);">Explore more than the 60-day curriculum</strong><span class="hero-eyebrow">New · Interactive tools</span></div>
+    <p style="color:var(--text-muted); margin:8px 0 14px;">Find a personal style direction, choose a comfortable learning focus, and review your boundaries with our private-in-browser quizzes.</p>
+    <a class="btn btn-primary" href="pages/quizzes.html">Take the quizzes &amp; explore tools →</a>
   </section>
 
   <section aria-label="Curriculum Directory">
