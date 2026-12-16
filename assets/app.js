@@ -198,3 +198,9 @@
     if (placement) placement.before(figure);
     else lessonBody.append(figure);
   });
+
+  // Keep lesson pages focused: use the hero plus one contextual second image.
+  // The legacy two-image moodboard duplicated the visual sequence on mobile and desktop.
+  window.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.moodboard').forEach(section => section.remove());
+  });
