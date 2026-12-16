@@ -314,3 +314,9 @@ footer.site-footer {
 .rank-track{height:7px;border-radius:99px;overflow:hidden;background:var(--surface)}
 .rank-track span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--rose),#9e478c);transition:width .3s ease}
 @media(max-width:560px){.rank-top{align-items:flex-start;flex-direction:column;gap:4px}#rankProgressLabel{text-align:left}}
+
+
+/* Editorial image system */
+.academy-editorial-image{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);margin:18px 0 24px}
+.resource-thumb{display:block;width:calc(100% + 40px);max-width:none;height:auto;aspect-ratio:16/9;object-fit:cover;margin:-20px -20px 16px;border-radius:calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0}
+@media(max-width:560px){.resource-thumb{width:calc(100% + 34px);margin:-17px -17px 14px}}
