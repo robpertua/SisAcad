@@ -301,3 +301,6 @@ footer.site-footer {
   .age-actions{flex-direction:column}
   .age-actions .btn{width:100%}
 }
+
+.academy-note{margin:18px 0 24px;padding:16px 18px;border:1px solid var(--rose);border-left:4px solid var(--rose);border-radius:12px;background:var(--surface-alt);color:var(--text);font-size:.94rem;line-height:1.65}
+.academy-note strong{color:var(--plum-dark)}
