@@ -14,7 +14,10 @@
   <meta property="og:description" content="Adult sissy training preference quizzes, feminization learning paths, and a practical roleplay boundaries checklist." />
   <meta property="og:url" content="https://www.sissyacademy.online/pages/quizzes.html" />
   <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Adult Sissy Training Quizzes | Sissy Academy" />
+  <meta name="twitter:description" content="Interactive 18+ adult sissy training quizzes for feminization interests, training focus, and consensual roleplay boundaries." />
+  <meta property="og:image" content="https://www.sissyacademy.online/assets/images/program-cover.jpg" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="stylesheet" href="../assets/style.css" />
   <style>
@@ -152,10 +155,10 @@
   <script>
     (function(){
       const styleCopy={
-        classic:{title:"Classic & Elegant",body:"Your answers lean toward a polished, coordinated style. Start with fit, a small versatile wardrobe, and simple outfit planning. Build a lookbook of combinations you enjoy.",link:"../pages/guides.html",label:"Explore the Academy guides"},
-        soft:{title:"Soft & Comfortable",body:"Your answers lean toward relaxed presentation and low-pressure exploration. Start with comfort, confidence, and small experiments that fit your own routine. There is no required pace.",link:"../pages/guides.html",label:"Explore the Academy guides"},
-        glam:{title:"Glamorous & Expressive",body:"Your answers lean toward expressive styling and technique-focused learning. Choose one skill at a time—such as grooming, color coordination, or makeup—and practice without expecting instant results.",link:"../pages/guides.html",label:"Explore the Academy guides"},
-        playful:{title:"Playful Explorer",body:"Your answers lean toward variety and experimentation. Keep a private style journal with looks you liked, what felt comfortable, and what you would change next time.",link:"../index.html",label:"Browse all 60 lessons"}
+        classic:{title:"Classic & Elegant",body:"Your answers lean toward a polished, coordinated style. Start with fit, a small versatile wardrobe, and simple outfit planning. Build a lookbook of combinations you enjoy.",link:"../pages/feminization-guide.html",label:"Read the adult feminization guide"},
+        soft:{title:"Soft & Comfortable",body:"Your answers lean toward relaxed presentation and low-pressure exploration. Start with comfort, confidence, and small experiments that fit your own routine. There is no required pace.",link:"../pages/feminization-guide.html",label:"Read the adult feminization guide"},
+        glam:{title:"Glamorous & Expressive",body:"Your answers lean toward expressive styling and technique-focused learning. Choose one skill at a time—such as grooming, color coordination, or makeup—and practice without expecting instant results.",link:"../pages/feminization-guide.html",label:"Read the adult feminization guide"},
+        playful:{title:"Playful Explorer",body:"Your answers lean toward variety and experimentation. Keep a private style journal with looks you liked, what felt comfortable, and what you would change next time.",link:"../pages/adult-sissy-training.html",label:"Read the adult sissy training guide"}
       };
       document.getElementById("styleQuiz").addEventListener("submit",function(e){
         e.preventDefault();const data=new FormData(this);const scores={classic:0,soft:0,glam:0,playful:0};
@@ -165,10 +168,10 @@
       });
       document.getElementById("resetStyle").addEventListener("click",()=>document.getElementById("styleResult").classList.remove("visible"));
       const startCopy={
-        wardrobe:["Start with wardrobe basics","Learn about fit, fabrics, sizing, care, and building a small set of versatile outfits. Make comfort and practicality your first criteria.","../pages/guides.html","Read the guide collections"],
-        confidence:["Start with personal reflection","Write down what you want to explore, what you do not want, and which settings feel comfortable. Your preferences can change over time.","../pages/guides.html","Browse the Academy guides"],
-        routine:["Start with a realistic routine","Choose one small activity, decide when it fits your week, and review whether it remains comfortable. Avoid escalating time or intensity just to meet an arbitrary target.","../pages/guides.html","Browse the Academy guides"],
-        program:["Start with the curriculum overview","Read the phase descriptions and decide whether the 60-day format suits your goals. You can skip, adapt, or stop at any point.","../pages/program.html","Read the 60-day overview"]
+        wardrobe:["Start with wardrobe basics","Learn about fit, fabrics, sizing, care, and building a small set of versatile outfits. Make comfort and practicality your first criteria.","../pages/feminization-guide.html","Read the adult feminization guide"],
+        confidence:["Start with personal reflection","Write down what you want to explore, what you do not want, and which settings feel comfortable. Your preferences can change over time.","../pages/feminization-guide.html","Read the adult feminization guide"],
+        routine:["Start with a realistic routine","Choose one small activity, decide when it fits your week, and review whether it remains comfortable. Avoid escalating time or intensity just to meet an arbitrary target.","../pages/adult-sissy-training.html","Read the adult sissy training guide"],
+        program:["Start with the curriculum overview","Read the phase descriptions and decide whether the 60-day format suits your goals. You can skip, adapt, or stop at any point.","../pages/adult-roleplay-guide.html","Read the adult roleplay boundaries guide"]
       };
       document.getElementById("startQuiz").addEventListener("submit",function(e){
         e.preventDefault();const r=startCopy[new FormData(this).get("focus")];const box=document.getElementById("startResult");
