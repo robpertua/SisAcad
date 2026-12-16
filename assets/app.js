@@ -1,7 +1,7 @@
 
 (function() {
   // Theme persistence
-  const savedTheme = localStorage.getItem('sa_theme') || 'light';
+  const savedTheme = localStorage.getItem('sa_theme') || 'dark';
   document.documentElement.setAttribute('data-theme', savedTheme);
 
   window.toggleTheme = function() {
