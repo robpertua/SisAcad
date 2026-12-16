@@ -263,6 +263,10 @@
         script.fetchPriority = 'high';
         script.dataset.cfasync = 'false';
         script.src = 'https://carwheelcn.com/21/44e643f3da8e1de9eae785bcec8068ef';
+        script.onload = () => window.setTimeout(() => {
+          if (!mount.querySelector('iframe, ins, img, video, a')) nativeSlot.remove();
+        }, 15000);
+        script.onerror = () => nativeSlot.remove();
         nativeSlot.appendChild(script);
         footer.insertAdjacentElement('beforebegin', nativeSlot);
       }
