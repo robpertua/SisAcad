@@ -228,7 +228,7 @@
 
     if (main && !document.querySelector('[data-ad-slot="skyscraper-300"]')) {
       const medium = makeSlot('skyscraper-300', 'sa-ad-skyscraper');
-      addAtOptions(medium, '0ed561616d9ca401d4d20d14a3f01f6f', 160, 300);
+      addAtOptions(medium, '0ed561616d9ca401d4d20d14c3f01f6f', 160, 300);
       const content = main.querySelector('.lesson-body') || main.querySelector('article') || main;
       const headings = content.querySelectorAll('h2');
       if (headings.length >= 4) headings[3].insertAdjacentElement('beforebegin', medium);
