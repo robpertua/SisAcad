@@ -359,3 +359,61 @@ footer.site-footer {
   .mood-grid { gap: 16px; }
   .mood-grid figure:last-child { width: 88%; }
 }
+
+/* Responsive ad inventory — slots are hidden until a provider zone is configured. */
+.sa-ad-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: min(100% - 36px, 980px);
+  margin: 22px auto;
+  padding: 7px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: center;
+  overflow: hidden;
+}
+.sa-ad-slot[hidden] { display: none !important; }
+.sa-ad-label {
+  display: block;
+  color: var(--text-muted);
+  font-size: .65rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.sa-ad-mount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+.sa-ad-leaderboard .sa-ad-mount { width: 320px; min-height: 50px; }
+.sa-ad-rectangle { max-width: 316px; min-height: 278px; }
+.sa-ad-rectangle .sa-ad-mount { width: 300px; min-height: 250px; }
+.sa-ad-native { min-height: 90px; }
+.sa-ad-native .sa-ad-mount { min-height: 70px; }
+.sa-ad-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: inherit;
+  color: var(--text-muted);
+  font-size: .78rem;
+  background: var(--surface-alt);
+  border-radius: 8px;
+}
+@media (min-width: 768px) {
+  .sa-ad-leaderboard .sa-ad-mount { width: 728px; min-height: 90px; }
+}
+@media (max-width: 360px) {
+  .sa-ad-slot { width: calc(100% - 24px); }
+  .sa-ad-leaderboard .sa-ad-mount { width: 100%; }
+}

@@ -170,6 +170,137 @@
       if (a) location.href = a.href;
     });
   };
+
+  // Advertising placements and provider adapter.
+  function initSissyAds() {
+    const config = window.SISSY_AD_CONFIG || {};
+    if (!config.enabled) return;
+    const providerUrl = typeof config.providerScriptUrl === 'string' ? config.providerScriptUrl.trim() : '';
+    const hasProvider = Boolean(providerUrl && /^https:\/\//i.test(providerUrl));
+    const zones = config.zones || {};
+
+    function makeSlot(name, format, zoneId, extraClass) {
+      const slot = document.createElement('div');
+      slot.className = 'sa-ad-slot ' + (extraClass || '');
+      slot.dataset.adSlot = name;
+      slot.setAttribute('aria-label', 'Advertisement');
+      const label = document.createElement('span');
+      label.className = 'sa-ad-label';
+      label.textContent = 'Advertisement';
+      slot.appendChild(label);
+
+      const mount = document.createElement('div');
+      mount.className = 'sa-ad-mount';
+      mount.dataset.adFormat = format;
+      slot.appendChild(mount);
+
+      if (hasProvider && zoneId && window.SissyAdsProvider &&
+          typeof window.SissyAdsProvider.renderSlot === 'function') {
+        window.SissyAdsProvider.renderSlot({
+          element: mount, format, zoneId, publisherId: config.publisherId || ''
+        });
+      } else if (config.showPlaceholders) {
+        const note = document.createElement('span');
+        note.className = 'sa-ad-placeholder';
+        note.textContent = format + ' · provider not configured';
+        mount.appendChild(note);
+      } else {
+        slot.hidden = true;
+      }
+      return slot;
+    }
+
+    const main = document.querySelector('main');
+    const header = document.querySelector('.site-header');
+    const footer = document.querySelector('.site-footer');
+    if (main && header && !document.querySelector('[data-ad-slot="leaderboard"]')) {
+      const top = makeSlot('leaderboard', 'responsive-leaderboard', zones.leaderboard, 'sa-ad-leaderboard');
+      header.insertAdjacentElement('afterend', top);
+    }
+
+    if (main && !document.querySelector('[data-ad-slot="rectangle"]')) {
+      const rectangle = makeSlot('rectangle', '300x250', zones.rectangle, 'sa-ad-rectangle');
+      const lessonBody = main.querySelector('.lesson-body');
+      const content = lessonBody || main.querySelector('article') || main.querySelector('.resource-hub') || main;
+      const headings = content.querySelectorAll('h2');
+      const insertionPoint = headings.length >= 2 ? headings[1] : null;
+      if (insertionPoint) insertionPoint.insertAdjacentElement('beforebegin', rectangle);
+      else content.appendChild(rectangle);
+    }
+
+    if (main && footer && !document.querySelector('[data-ad-slot="native"]')) {
+      const nativeSlot = makeSlot('native', 'native', zones.native, 'sa-ad-native');
+      footer.insertAdjacentElement('beforebegin', nativeSlot);
+    }
+
+    if (!hasProvider) return;
+    const loadProvider = () => new Promise(resolve => {
+      if (window.SissyAdsProvider) return resolve(true);
+      if (window.__sissyAdsProviderLoading) {
+        const wait = setInterval(() => {
+          if (window.SissyAdsProvider) { clearInterval(wait); resolve(true); }
+        }, 100);
+        setTimeout(() => { clearInterval(wait); resolve(Boolean(window.SissyAdsProvider)); }, 8000);
+        return;
+      }
+      window.__sissyAdsProviderLoading = true;
+      const script = document.createElement('script');
+      script.src = providerUrl;
+      script.async = true;
+      script.onload = () => resolve(Boolean(window.SissyAdsProvider));
+      script.onerror = () => resolve(false);
+      document.head.appendChild(script);
+    });
+
+    loadProvider().then(ready => {
+      if (!ready) return;
+      document.querySelectorAll('.sa-ad-slot:not([hidden])').forEach(slot => {
+        const mount = slot.querySelector('.sa-ad-mount');
+        const format = mount && mount.dataset.adFormat;
+        const zone = zones[slot.dataset.adSlot];
+        if (mount && zone && typeof window.SissyAdsProvider.renderSlot === 'function') {
+          window.SissyAdsProvider.renderSlot({ element: mount, format, zoneId: zone, publisherId: config.publisherId || '' });
+        }
+      });
+      if (config.socialBar?.enabled && zones.socialBar &&
+          typeof window.SissyAdsProvider.initSocialBar === 'function') {
+        window.SissyAdsProvider.initSocialBar({ zoneId: zones.socialBar, publisherId: config.publisherId || '' });
+      }
+    });
+
+    // Popunder: wait for a real visitor gesture and apply a per-browser frequency cap.
+    if (config.popunder?.enabled && zones.popunder &&
+        typeof window.SissyAdsProvider.initPopunder === 'function') {
+      const hours = Math.max(1, Number(config.popunder.frequencyCapHours) || 24);
+      const key = 'sa_popunder_last_shown';
+      const eligible = () => {
+        try { return Date.now() - Number(localStorage.getItem(key) || 0) >= hours * 3600000; }
+        catch (e) { return false; }
+      };
+      const activate = () => {
+        if (!eligible()) return;
+        try { localStorage.setItem(key, String(Date.now())); } catch (e) { return; }
+        window.SissyAdsProvider.initPopunder({
+          zoneId: zones.popunder, publisherId: config.publisherId || '', frequencyCapHours: hours
+        });
+      };
+      document.addEventListener('click', activate, { once: true, passive: true });
+      document.addEventListener('touchend', activate, { once: true, passive: true });
+    }
+  }
+
+  // Load the separate configuration file relative to this app.js, regardless of page depth.
+  const appScript = document.currentScript;
+  if (appScript && appScript.src) {
+    const configScript = document.createElement('script');
+    configScript.src = new URL('ads-config.js', appScript.src).href;
+    configScript.onload = initSissyAds;
+    configScript.onerror = initSissyAds;
+    document.head.appendChild(configScript);
+  } else {
+    initSissyAds();
+  }
+
 })();
 
   // Add each day's second editorial image within the lesson flow.
