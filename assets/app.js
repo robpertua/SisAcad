@@ -194,11 +194,8 @@
       mount.dataset.adFormat = format;
       slot.appendChild(mount);
 
-      if (hasProvider && zoneId && window.SissyAdsProvider &&
-          typeof window.SissyAdsProvider.renderSlot === 'function') {
-        window.SissyAdsProvider.renderSlot({
-          element: mount, format, zoneId, publisherId: config.publisherId || ''
-        });
+      if (hasProvider && zoneId) {
+        // Keep the slot mounted while the provider adapter loads.
       } else if (config.showPlaceholders) {
         const note = document.createElement('span');
         note.className = 'sa-ad-placeholder';
@@ -266,27 +263,27 @@
           typeof window.SissyAdsProvider.initSocialBar === 'function') {
         window.SissyAdsProvider.initSocialBar({ zoneId: zones.socialBar, publisherId: config.publisherId || '' });
       }
-    });
 
-    // Popunder: wait for a real visitor gesture and apply a per-browser frequency cap.
-    if (config.popunder?.enabled && zones.popunder &&
-        typeof window.SissyAdsProvider.initPopunder === 'function') {
-      const hours = Math.max(1, Number(config.popunder.frequencyCapHours) || 24);
-      const key = 'sa_popunder_last_shown';
-      const eligible = () => {
-        try { return Date.now() - Number(localStorage.getItem(key) || 0) >= hours * 3600000; }
-        catch (e) { return false; }
-      };
-      const activate = () => {
-        if (!eligible()) return;
-        try { localStorage.setItem(key, String(Date.now())); } catch (e) { return; }
-        window.SissyAdsProvider.initPopunder({
-          zoneId: zones.popunder, publisherId: config.publisherId || '', frequencyCapHours: hours
-        });
-      };
-      document.addEventListener('click', activate, { once: true, passive: true });
-      document.addEventListener('touchend', activate, { once: true, passive: true });
-    }
+      // Popunder: wait for a real visitor gesture and apply a per-browser frequency cap.
+      if (config.popunder?.enabled && zones.popunder &&
+          typeof window.SissyAdsProvider.initPopunder === 'function') {
+        const hours = Math.max(1, Number(config.popunder.frequencyCapHours) || 24);
+        const key = 'sa_popunder_last_shown';
+        const eligible = () => {
+          try { return Date.now() - Number(localStorage.getItem(key) || 0) >= hours * 3600000; }
+          catch (e) { return false; }
+        };
+        const activate = () => {
+          if (!eligible()) return;
+          try { localStorage.setItem(key, String(Date.now())); } catch (e) { return; }
+          window.SissyAdsProvider.initPopunder({
+            zoneId: zones.popunder, publisherId: config.publisherId || '', frequencyCapHours: hours
+          });
+        };
+        document.addEventListener('click', activate, { once: true, passive: true });
+        document.addEventListener('touchend', activate, { once: true, passive: true });
+      }
+    });
   }
 
   // Load the separate configuration file relative to this app.js, regardless of page depth.
