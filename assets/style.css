@@ -304,3 +304,13 @@ footer.site-footer {
 
 .academy-note{margin:18px 0 24px;padding:16px 18px;border:1px solid var(--rose);border-left:4px solid var(--rose);border-radius:12px;background:var(--surface-alt);color:var(--text);font-size:.94rem;line-height:1.65}
 .academy-note strong{color:var(--plum-dark)}
+
+.rank-panel{margin-top:18px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface-alt)}
+.rank-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:9px}
+.rank-top>div{display:grid;gap:2px}
+.rank-kicker{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--rose)}
+.rank-top strong{font-size:1.05rem;color:var(--plum-dark)}
+#rankProgressLabel{font-size:.8rem;color:var(--text-muted);text-align:right}
+.rank-track{height:7px;border-radius:99px;overflow:hidden;background:var(--surface)}
+.rank-track span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--rose),#9e478c);transition:width .3s ease}
+@media(max-width:560px){.rank-top{align-items:flex-start;flex-direction:column;gap:4px}#rankProgressLabel{text-align:left}}
