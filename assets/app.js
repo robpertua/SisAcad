@@ -171,16 +171,18 @@
     });
   };
 
-  // Direct ad-network integration. Each supplied placement is isolated in its own labeled slot.
+  // Responsive ad placements: one banner, one viewport-appropriate vertical unit, native, social and capped popunder.
   function initSissyAds() {
     const config = window.SISSY_AD_CONFIG || {};
-    if (!config.enabled) return;
+    if (!config.enabled || window.__saAdsInitialized) return;
+    window.__saAdsInitialized = true;
 
     const main = document.querySelector('main');
     const header = document.querySelector('.site-header');
     const footer = document.querySelector('.site-footer');
 
     function makeSlot(name, className) {
+      if (document.querySelector('[data-ad-slot="' + name + '"]')) return null;
       const slot = document.createElement('aside');
       slot.className = 'sa-ad-slot ' + className;
       slot.dataset.adSlot = name;
@@ -193,10 +195,13 @@
     }
 
     function addAtOptions(slot, key, width, height) {
+      if (!slot) return;
       const mount = document.createElement('div');
       mount.className = 'sa-ad-mount';
       mount.style.width = width + 'px';
       mount.style.height = height + 'px';
+      mount.dataset.adWidth = width;
+      mount.dataset.adHeight = height;
       slot.appendChild(mount);
       const run = () => new Promise(resolve => {
         window.atOptions = { key, format: 'iframe', height, width, params: {} };
@@ -211,46 +216,49 @@
       window.__saAdQueue = (window.__saAdQueue || Promise.resolve()).then(run);
     }
 
-    if (main && header && !document.querySelector('[data-ad-slot="leaderboard"]')) {
+    // Use the supplied 468x60 banner at every breakpoint; constrain its iframe on narrow screens.
+    if (main && header) {
       const banner = makeSlot('leaderboard', 'sa-ad-leaderboard');
-      addAtOptions(banner, 'b949501a7617d345dc2701d47ab7cf39', 468, 60);
-      header.insertAdjacentElement('afterend', banner);
+      if (banner) {
+        addAtOptions(banner, 'b949501a7617d345dc2701d47ab7cf39', 468, 60);
+        header.insertAdjacentElement('afterend', banner);
+      }
     }
 
-    if (main && !document.querySelector('[data-ad-slot="skyscraper-600"]')) {
-      const skyscraper = makeSlot('skyscraper-600', 'sa-ad-skyscraper');
-      addAtOptions(skyscraper, 'e3def0b017c46f2216e05be0c5db91e8', 160, 600);
-      const content = main.querySelector('.lesson-body') || main.querySelector('article') || main;
-      const headings = content.querySelectorAll('h2');
-      if (headings.length >= 2) headings[1].insertAdjacentElement('beforebegin', skyscraper);
-      else content.appendChild(skyscraper);
+    // Never stack both tall formats: desktop gets 160x600; mobile/tablet gets 160x300.
+    if (main) {
+      const isDesktop = window.matchMedia('(min-width: 900px)').matches;
+      const vertical = makeSlot(isDesktop ? 'vertical-desktop' : 'vertical-mobile',
+        isDesktop ? 'sa-ad-skyscraper sa-ad-skyscraper-desktop' : 'sa-ad-skyscraper sa-ad-skyscraper-mobile');
+      if (vertical) {
+        if (isDesktop) addAtOptions(vertical, 'e3def0b017c46f2216e05be0c5db91e8', 160, 600);
+        else addAtOptions(vertical, '0ed561616d9ca401d4d20d14c3f01f6f', 160, 300);
+        const content = main.querySelector('.lesson-body') || main.querySelector('article') ||
+          main.querySelector('.resource-hub') || main;
+        const headings = content.querySelectorAll('h2');
+        const target = headings.length >= (isDesktop ? 2 : 3) ? headings[isDesktop ? 1 : 2] : null;
+        if (target) target.insertAdjacentElement('beforebegin', vertical);
+        else content.appendChild(vertical);
+      }
     }
 
-    if (main && !document.querySelector('[data-ad-slot="skyscraper-300"]')) {
-      const medium = makeSlot('skyscraper-300', 'sa-ad-skyscraper');
-      addAtOptions(medium, '0ed561616d9ca401d4d20d14c3f01f6f', 160, 300);
-      const content = main.querySelector('.lesson-body') || main.querySelector('article') || main;
-      const headings = content.querySelectorAll('h2');
-      if (headings.length >= 4) headings[3].insertAdjacentElement('beforebegin', medium);
-      else content.appendChild(medium);
-    }
-
-    if (main && footer && !document.querySelector('[data-ad-slot="native"]')) {
+    if (main && footer) {
       const nativeSlot = makeSlot('native', 'sa-ad-native');
-      const mount = document.createElement('div');
-      mount.id = 'container-44e643f3da8e1de9eae785bcec8068ef';
-      mount.className = 'sa-ad-mount sa-native-mount';
-      nativeSlot.appendChild(mount);
-      const script = document.createElement('script');
-      script.async = true;
-      script.fetchPriority = 'high';
-      script.dataset.cfasync = 'false';
-      script.src = 'https://carwheelcn.com/21/44e643f3da8e1de9eae785bcec8068ef';
-      nativeSlot.appendChild(script);
-      footer.insertAdjacentElement('beforebegin', nativeSlot);
+      if (nativeSlot) {
+        const mount = document.createElement('div');
+        mount.id = 'container-44e643f3da8e1de9eae785bcec8068ef';
+        mount.className = 'sa-ad-mount sa-native-mount';
+        nativeSlot.appendChild(mount);
+        const script = document.createElement('script');
+        script.async = true;
+        script.fetchPriority = 'high';
+        script.dataset.cfasync = 'false';
+        script.src = 'https://carwheelcn.com/21/44e643f3da8e1de9eae785bcec8068ef';
+        nativeSlot.appendChild(script);
+        footer.insertAdjacentElement('beforebegin', nativeSlot);
+      }
     }
 
-    // Social bar: provider script supplied by the publisher dashboard.
     if (config.socialBar?.enabled && !window.__saSocialBarLoaded) {
       window.__saSocialBarLoaded = true;
       const social = document.createElement('script');
@@ -260,38 +268,36 @@
       document.body.appendChild(social);
     }
 
-    // Popunder is loaded on a genuine gesture, at most once per browser per 24 hours.
+    // A single pointerdown handler prevents click + touch double activation.
     if (config.popunder?.enabled && !window.__saPopunderArmed) {
       window.__saPopunderArmed = true;
       const hours = Math.max(1, Number(config.popunder.frequencyCapHours) || 24);
       const key = 'sa_popunder_last_loaded';
-      const eligible = () => {
-        try { return Date.now() - Number(localStorage.getItem(key) || 0) >= hours * 3600000; }
-        catch (e) { return false; }
-      };
-      const activatePopunder = () => {
-        if (!eligible()) return;
-        try { localStorage.setItem(key, String(Date.now())); } catch (e) { return; }
+      const activate = () => {
+        try {
+          if (Date.now() - Number(localStorage.getItem(key) || 0) < hours * 3600000) return;
+          localStorage.setItem(key, String(Date.now()));
+        } catch (e) { return; }
         const pop = document.createElement('script');
         pop.async = true;
         pop.dataset.cfasync = 'false';
         pop.src = 'https://carwheelcn.com/14/72ed500a0f9f77d8f2a7a5915f8f3355';
         document.body.appendChild(pop);
       };
-      document.addEventListener('click', activatePopunder, { once: true, passive: true });
-      document.addEventListener('touchend', activatePopunder, { once: true, passive: true });
+      document.addEventListener('pointerdown', activate, { once: true, passive: true });
     }
 
-    // Smart link is presented as an explicitly labeled sponsored link, never disguised as navigation.
-    if (footer && !document.querySelector('[data-ad-slot="smart-link"]')) {
+    if (footer) {
       const smart = makeSlot('smart-link', 'sa-ad-smart-link');
-      const link = document.createElement('a');
-      link.href = 'https://apiguinee.org/4/89b51587643b7de431b3966df5d280c9';
-      link.target = '_blank';
-      link.rel = 'sponsored noopener noreferrer';
-      link.textContent = 'Visit sponsored link';
-      smart.appendChild(link);
-      footer.insertAdjacentElement('beforebegin', smart);
+      if (smart) {
+        const link = document.createElement('a');
+        link.href = 'https://apiguinee.org/4/89b51587643b7de431b3966df5d280c9';
+        link.target = '_blank';
+        link.rel = 'sponsored noopener noreferrer';
+        link.textContent = 'Visit sponsored link';
+        smart.appendChild(link);
+        footer.insertAdjacentElement('beforebegin', smart);
+      }
     }
   }
 

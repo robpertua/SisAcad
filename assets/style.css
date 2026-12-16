@@ -463,3 +463,51 @@ footer.site-footer {
   .sa-ad-leaderboard .sa-ad-mount { width: min(468px, calc(100vw - 44px)); }
   .sa-ad-skyscraper { margin: 18px auto; }
 }
+
+/* Responsive ad layout refinements: avoid duplicate formats and horizontal overflow. */
+.sa-ad-slot { max-width: calc(100% - 24px); overflow: hidden; }
+.sa-ad-leaderboard { min-height: 78px; }
+.sa-ad-leaderboard .sa-ad-mount {
+  width: min(468px, calc(100vw - 40px)) !important;
+  height: 60px !important;
+  overflow: hidden;
+}
+.sa-ad-leaderboard iframe {
+  display: block;
+  max-width: 100% !important;
+  border: 0;
+}
+.sa-ad-skyscraper {
+  width: 176px;
+  max-width: calc(100% - 24px);
+  min-height: 0;
+  margin: 26px auto;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-alt);
+}
+.sa-ad-skyscraper .sa-ad-mount {
+  width: 160px !important;
+  max-width: 100%;
+  overflow: hidden;
+}
+.sa-ad-skyscraper iframe { max-width: 100% !important; border: 0; }
+.sa-ad-skyscraper-desktop { min-height: 620px; }
+.sa-ad-skyscraper-desktop .sa-ad-mount { height: 600px !important; }
+.sa-ad-skyscraper-mobile { min-height: 320px; }
+.sa-ad-skyscraper-mobile .sa-ad-mount { height: 300px !important; }
+.sa-ad-native { width: min(100% - 24px, 760px); }
+.sa-native-mount { width: 100%; min-height: 90px; }
+@media (max-width: 899px) {
+  .sa-ad-skyscraper-desktop { display: none !important; }
+  .sa-ad-skyscraper-mobile { display: flex; }
+}
+@media (min-width: 900px) {
+  .sa-ad-skyscraper-mobile { display: none !important; }
+  .sa-ad-skyscraper-desktop { display: flex; }
+}
+@media (max-width: 380px) {
+  .sa-ad-slot { max-width: calc(100% - 16px); }
+  .sa-ad-leaderboard .sa-ad-mount { width: calc(100vw - 24px) !important; }
+}
