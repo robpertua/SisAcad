@@ -26,6 +26,6 @@
 /search/label/Collections /pages/guides.html 301
 /days /index.html 301
 /days/ /index.html 301
-/search/label/* /index.html 301
+/search/label/* / 301
 /2026/12/* /pages/program.html 301
-/p/* /index.html 301
+/p/* / 301
