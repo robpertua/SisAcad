@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="theme-color" content="#d45b9b" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="rating" content="adult" />
+  <title>Feminization Style &amp; Training Quizzes | Sissy Academy</title>
+  <meta name="description" content="Explore your personal style, choose a comfortable starting point, and plan a consent-led feminization learning path with Sissy Academy's interactive adult quizzes." />
+  <link rel="canonical" href="https://www.sissyacademy.online/pages/quizzes.html" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:site_name" content="Sissy Academy" />
+  <meta property="og:title" content="Feminization Style &amp; Training Quizzes | Sissy Academy" />
+  <meta property="og:description" content="Interactive style and learning-path quizzes, plus a practical boundaries checklist for adults exploring feminine presentation." />
+  <meta property="og:url" content="https://www.sissyacademy.online/pages/quizzes.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <style>
+    .quiz-intro{padding:34px 0 24px}.quiz-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin:20px 0;box-shadow:var(--shadow)}
+    .quiz-panel h2{color:var(--plum-dark);margin-bottom:8px}.quiz-question{padding:18px 0;border-top:1px solid var(--border)}.quiz-question:first-of-type{border-top:0}
+    .quiz-question legend{font-weight:700;color:var(--plum-dark);margin-bottom:10px}.quiz-option{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;margin:7px 0;border:1px solid var(--border);border-radius:10px;background:var(--bg);cursor:pointer}
+    .quiz-option:has(input:checked){border-color:var(--rose);background:var(--surface-alt)}.quiz-option input{margin-top:6px;accent-color:var(--rose)}
+    .quiz-result{display:none;margin-top:18px;padding:18px;border-radius:12px;background:var(--surface-alt);border:1px solid var(--border)}.quiz-result.visible{display:block}
+    .quiz-result h3{color:var(--plum-dark);margin-bottom:8px}.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .checklist{display:grid;gap:10px;margin:16px 0}.checklist label{display:flex;gap:10px;align-items:flex-start}.checklist input{margin-top:6px;accent-color:var(--rose)}
+    .progress-mini{height:9px;border-radius:99px;background:var(--surface-alt);overflow:hidden;margin:10px 0}.progress-mini span{display:block;height:100%;width:0;background:var(--rose);transition:width .2s}
+    .note{color:var(--text-muted);font-size:.9rem}.quiz-panel a{font-weight:650}
+    @media(max-width:600px){.quiz-panel{padding:18px}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="ageGate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+    <div class="age-box">
+      <h2 id="ageTitle">Adults Only (18+)</h2>
+      <p>Sissy Academy contains adult-themed material intended strictly for adults aged 18 and older.</p>
+      <div class="age-actions">
+        <button class="btn btn-primary" onclick="confirmAge()">I am 18+ — Enter Academy</button>
+        <a class="btn btn-outline" href="https://www.google.com">Exit</a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="../index.html"><span>Sissy Academy</span><span class="brand-badge">Adult Learning</span></a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../index.html">Home</a><a href="../pages/program.html">60-Day Program</a><a href="../pages/guides.html">Guides</a><a class="active" href="../pages/quizzes.html">Quizzes &amp; Tools</a><a href="../pages/about.html">About</a><a href="../pages/contact.html">Contact</a>
+        <button class="btn btn-outline btn-sm" onclick="toggleTheme()" aria-label="Toggle Dark Mode">Theme</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero quiz-intro"><div class="container narrow">
+      <span class="hero-eyebrow">Interactive Academy Tools · 18+</span>
+      <h1>Find Your Feminine Style &amp; Starting Point</h1>
+      <p class="lead">Use these short, private-in-your-browser tools to explore presentation preferences, choose a manageable learning focus, and think through personal boundaries before beginning a structured program.</p>
+    </div></section>
+    <div class="container narrow article-wrap">
+      <nav class="breadcrumbs"><a href="../index.html">Home</a> / <strong>Quizzes &amp; Tools</strong></nav>
+      <section class="quiz-panel" aria-labelledby="styleTitle">
+        <h2 id="styleTitle">1. Feminine Style Finder</h2>
+        <p>Choose the options that sound most appealing. This is a light style-preference quiz—not a personality test, identity assessment, or label.</p>
+        <form id="styleQuiz">
+          <fieldset class="quiz-question"><legend>Which overall look would you most enjoy exploring?</legend>
+            <label class="quiz-option"><input type="radio" name="style1" value="classic" required> <span>Classic and elegant: clean lines, simple accessories, polished outfits.</span></label>
+            <label class="quiz-option"><input type="radio" name="style1" value="soft"> <span>Soft and relaxed: comfortable fabrics, gentle colors, casual looks.</span></label>
+            <label class="quiz-option"><input type="radio" name="style1" value="glam"> <span>Glamorous and expressive: statement pieces, coordinated looks, bold details.</span></label>
+            <label class="quiz-option"><input type="radio" name="style1" value="playful"> <span>Playful and experimental: trying different aesthetics without settling on one.</span></label>
+          </fieldset>
+          <fieldset class="quiz-question"><legend>Which skill would you like to focus on first?</legend>
+            <label class="quiz-option"><input type="radio" name="style2" value="classic" required> <span>Outfit coordination, fit, and personal style.</span></label>
+            <label class="quiz-option"><input type="radio" name="style2" value="soft"> <span>Comfort, confidence, and everyday presentation.</span></label>
+            <label class="quiz-option"><input type="radio" name="style2" value="glam"> <span>Makeup, grooming, and polished finishing details.</span></label>
+            <label class="quiz-option"><input type="radio" name="style2" value="playful"> <span>Trying different looks and keeping a record of what I like.</span></label>
+          </fieldset>
+          <fieldset class="quiz-question"><legend>How would you prefer to learn?</legend>
+            <label class="quiz-option"><input type="radio" name="style3" value="classic" required> <span>Clear steps and a simple checklist.</span></label>
+            <label class="quiz-option"><input type="radio" name="style3" value="soft"> <span>Small, low-pressure experiments at my own pace.</span></label>
+            <label class="quiz-option"><input type="radio" name="style3" value="glam"> <span>Focused practice with specific techniques to improve.</span></label>
+            <label class="quiz-option"><input type="radio" name="style3" value="playful"> <span>A variety of ideas that I can mix and match.</span></label>
+          </fieldset>
+          <div class="quiz-actions"><button class="btn btn-primary" type="submit">Show my style direction</button><button class="btn btn-outline" type="reset" id="resetStyle">Reset quiz</button></div>
+        </form>
+        <div class="quiz-result" id="styleResult" aria-live="polite"></div>
+      </section>
+
+      <section class="quiz-panel" aria-labelledby="startTitle">
+        <h2 id="startTitle">2. Choose a Comfortable Learning Starting Point</h2>
+        <p>Pick the area you want to work on. Your result links to existing Academy material where possible.</p>
+        <form id="startQuiz">
+          <fieldset class="quiz-question"><legend>What would make the biggest difference to your next step?</legend>
+            <label class="quiz-option"><input type="radio" name="focus" value="wardrobe" required> <span>Understanding clothing, fit, fabrics, and outfit planning.</span></label>
+            <label class="quiz-option"><input type="radio" name="focus" value="confidence"> <span>Building confidence and deciding what feels right for me.</span></label>
+            <label class="quiz-option"><input type="radio" name="focus" value="routine"> <span>Creating a realistic routine that fits my schedule.</span></label>
+            <label class="quiz-option"><input type="radio" name="focus" value="program"> <span>Understanding how the 60-day curriculum is organized.</span></label>
+          </fieldset>
+          <div class="quiz-actions"><button class="btn btn-primary" type="submit">Get my suggested starting point</button></div>
+        </form>
+        <div class="quiz-result" id="startResult" aria-live="polite"></div>
+      </section>
+
+      <section class="quiz-panel" aria-labelledby="boundariesTitle">
+        <h2 id="boundariesTitle">3. Personal Boundaries &amp; Readiness Checklist</h2>
+        <p>Before trying any adult roleplay or structured activity, decide what is acceptable, what is off-limits, and how you will pause. This checklist is a personal reflection aid, not a score or a test you can fail.</p>
+        <div class="checklist" id="boundaryList">
+          <label><input type="checkbox"> I can stop or change an activity at any time without pressure or punishment.</label>
+          <label><input type="checkbox"> Any partner involved is an informed, consenting adult.</label>
+          <label><input type="checkbox"> I have identified activities and topics that are hard limits for me.</label>
+          <label><input type="checkbox"> I have agreed on a clear pause/stop signal if another person is involved.</label>
+          <label><input type="checkbox"> I will not treat discomfort, pain, or distress as proof that I should continue.</label>
+          <label><input type="checkbox"> I can keep private notes secure and avoid sharing identifying information.</label>
+          <label><input type="checkbox"> I will adapt or skip any lesson that conflicts with my health, responsibilities, or values.</label>
+        </div>
+        <div class="progress-mini" aria-hidden="true"><span id="boundaryProgress"></span></div>
+        <p class="note" id="boundaryCount" aria-live="polite">0 of 7 reflection points checked. Your selections stay in this browser session only.</p>
+      </section>
+
+      <section class="quiz-panel">
+        <h2>Continue exploring</h2>
+        <p>Use the quizzes as a starting point, then read the full context before deciding what to try. The Academy's 60-day curriculum is optional; you can read individual lessons in any order and adapt or skip activities.</p>
+        <ul>
+          <li><a href="../pages/guides.html">Browse the Academy guide collections</a></li>
+          <li><a href="../pages/program.html">Read the 60-day program overview</a></li>
+          <li><a href="../days/day-01.html">Open Day 1 of the curriculum</a></li>
+          <li><a href="../pages/disclaimer.html">Read the adult-content and safety disclaimer</a></li>
+        </ul>
+        <p class="note" style="margin-top:14px">Privacy: quiz answers and checklist selections are processed in your browser and are not submitted to a server. Avoid entering sensitive personal details on shared devices.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-grid">
+    <div><strong>Sissy Academy</strong><br><span>18+ adult content. Consent, privacy, and personal autonomy come first.</span></div>
+    <div class="footer-links"><a href="../index.html">Home</a><a href="../pages/program.html">Program</a><a href="../pages/guides.html">Guides</a><a href="../pages/privacy-policy.html">Privacy</a><a href="../pages/disclaimer.html">Disclaimer</a><a href="../pages/contact.html">Contact</a></div>
+  </div></footer>
+  <script src="../assets/app.js"></script>
+  <script>
+    (function(){
+      const styleCopy={
+        classic:{title:"Classic & Elegant",body:"Your answers lean toward a polished, coordinated style. Start with fit, a small versatile wardrobe, and simple outfit planning. Build a lookbook of combinations you enjoy.",link:"../pages/guides.html",label:"Explore the Academy guides"},
+        soft:{title:"Soft & Comfortable",body:"Your answers lean toward relaxed presentation and low-pressure exploration. Start with comfort, confidence, and small experiments that fit your own routine. There is no required pace.",link:"../pages/guides.html",label:"Explore the Academy guides"},
+        glam:{title:"Glamorous & Expressive",body:"Your answers lean toward expressive styling and technique-focused learning. Choose one skill at a time—such as grooming, color coordination, or makeup—and practice without expecting instant results.",link:"../pages/guides.html",label:"Explore the Academy guides"},
+        playful:{title:"Playful Explorer",body:"Your answers lean toward variety and experimentation. Keep a private style journal with looks you liked, what felt comfortable, and what you would change next time.",link:"../index.html",label:"Browse all 60 lessons"}
+      };
+      document.getElementById("styleQuiz").addEventListener("submit",function(e){
+        e.preventDefault();const data=new FormData(this);const scores={classic:0,soft:0,glam:0,playful:0};
+        ["style1","style2","style3"].forEach(k=>scores[data.get(k)]++);
+        const key=Object.keys(scores).sort((a,b)=>scores[b]-scores[a])[0];const r=styleCopy[key];const box=document.getElementById("styleResult");
+        box.innerHTML="<h3>"+r.title+"</h3><p>"+r.body+"</p><p><a href='"+r.link+"'>"+r.label+" →</a></p>";box.classList.add("visible");
+      });
+      document.getElementById("resetStyle").addEventListener("click",()=>document.getElementById("styleResult").classList.remove("visible"));
+      const startCopy={
+        wardrobe:["Start with wardrobe basics","Learn about fit, fabrics, sizing, care, and building a small set of versatile outfits. Make comfort and practicality your first criteria.","../pages/guides.html","Read the guide collections"],
+        confidence:["Start with personal reflection","Write down what you want to explore, what you do not want, and which settings feel comfortable. Your preferences can change over time.","../pages/guides.html","Browse the Academy guides"],
+        routine:["Start with a realistic routine","Choose one small activity, decide when it fits your week, and review whether it remains comfortable. Avoid escalating time or intensity just to meet an arbitrary target.","../pages/guides.html","Browse the Academy guides"],
+        program:["Start with the curriculum overview","Read the phase descriptions and decide whether the 60-day format suits your goals. You can skip, adapt, or stop at any point.","../pages/program.html","Read the 60-day overview"]
+      };
+      document.getElementById("startQuiz").addEventListener("submit",function(e){
+        e.preventDefault();const r=startCopy[new FormData(this).get("focus")];const box=document.getElementById("startResult");
+        box.innerHTML="<h3>"+r[0]+"</h3><p>"+r[1]+"</p><p><a href='"+r[2]+"'>"+r[3]+" →</a></p>";box.classList.add("visible");
+      });
+      const checks=[...document.querySelectorAll("#boundaryList input")],bar=document.getElementById("boundaryProgress"),count=document.getElementById("boundaryCount");
+      function update(){const n=checks.filter(x=>x.checked).length;bar.style.width=(n/checks.length*100)+"%";count.textContent=n+" of "+checks.length+" reflection points checked. These selections are not saved or sent anywhere."}
+      checks.forEach(x=>x.addEventListener("change",update));
+    })();
+  </script>
+</body>
+</html>
