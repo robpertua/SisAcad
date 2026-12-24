@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="rating" content="adult" />
   <meta name="rating" content="RTA-5042-1996-1400-1577-RTA" />
-  <title>Adult Sissy Training Quizzes | Sissy Academy</title>
+  <title>Sissy Quiz &amp; Roleplay Tools (18+) | Sissy Academy</title>
   <meta name="description" content="Try Sissy Academy's adult training quizzes and self-reflection tools to explore preferences, learning goals, and personal progress." />
   <link rel="canonical" href="https://www.sissyacademy.online/pages/quizzes" />
   <meta name="robots" content="index, follow" />
@@ -72,6 +72,13 @@
     </div></section>
     <div class="container narrow article-wrap">
       <nav class="breadcrumbs"><a href="/">Home</a> / <strong>Quizzes &amp; Tools</strong></nav>
+<section class="lesson-body" id="sissy-quiz">
+<h2>Sissy Quiz: Where Should You Start?</h2>
+<p>Tick everything that appeals to you. This is not a test of identity, and nothing is saved or sent.</p>
+<form id="pickQuiz"><p><label><input type="checkbox" data-href="/pages/adult-sissy-wardrobe-guide" data-name="Wardrobe guide"> Trying outfits or lingerie</label></p><p><label><input type="checkbox" data-href="/pages/feminine-voice-practice-guide" data-name="Voice guide"> Softening how I speak</label></p><p><label><input type="checkbox" data-href="/pages/feminization-guide" data-name="Feminization guide"> Makeup and grooming</label></p><p><label><input type="checkbox" data-href="/pages/sissy-tasks" data-name="30 sissy tasks"> Having small tasks to complete</label></p><p><label><input type="checkbox" data-href="/pages/forced-feminization-fantasy" data-name="Roleplay theme and consent"> Fantasy stories and roleplay</label></p><p><label><input type="checkbox" data-href="/pages/private-sissy-routine" data-name="Private routine guide"> Exploring without anyone knowing</label></p><p><label><input type="checkbox" data-href="/pages/how-to-be-a-sissy" data-name="Beginner guide"> I am curious but unsure where to begin</label></p><button class="btn btn-primary" type="submit">Show my starting points</button></form>
+<div id="pickResult" aria-live="polite"></div>
+</section>
+
       <section class="quiz-panel" aria-labelledby="styleTitle">
         <h2 id="styleTitle">1. Adult Sissy Presentation Style Finder</h2>
         <p>Choose the presentation style you want to explore as an adult sissy. This is a preference guide, not a personality test or identity label.</p>
@@ -164,10 +171,10 @@
   <script>
     (function(){
       const styleCopy={
-        classic:{title:"Classic & Elegant",body:"Your answers lean toward a polished, coordinated style. Start with fit, a small versatile wardrobe, and simple outfit planning. Build a lookbook of combinations you enjoy.",link:"../pages/feminization-guide.html",label:"Read the adult feminization guide"},
-        soft:{title:"Soft & Comfortable",body:"Your answers lean toward relaxed presentation and low-pressure exploration. Start with comfort, confidence, and small experiments that fit your own routine. There is no required pace.",link:"../pages/feminization-guide.html",label:"Read the adult feminization guide"},
-        glam:{title:"Glamorous & Expressive",body:"Your answers lean toward expressive styling and technique-focused learning. Choose one skill at a time—such as grooming, color coordination, or makeup—and practice without expecting instant results.",link:"../pages/feminization-guide.html",label:"Read the adult feminization guide"},
-        playful:{title:"Playful Explorer",body:"Your answers lean toward variety and experimentation. Keep a private style journal with looks you liked, what felt comfortable, and what you would change next time.",link:"../pages/adult-sissy-training.html",label:"Read the adult sissy training guide"}
+        classic:{title:"Classic & Elegant",body:"Your answers lean toward a polished, coordinated style. Start with fit, a small versatile wardrobe, and simple outfit planning. Build a lookbook of combinations you enjoy.",link:"/pages/feminization-guide",label:"Read the adult feminization guide"},
+        soft:{title:"Soft & Comfortable",body:"Your answers lean toward relaxed presentation and low-pressure exploration. Start with comfort, confidence, and small experiments that fit your own routine. There is no required pace.",link:"/pages/feminization-guide",label:"Read the adult feminization guide"},
+        glam:{title:"Glamorous & Expressive",body:"Your answers lean toward expressive styling and technique-focused learning. Choose one skill at a time—such as grooming, color coordination, or makeup—and practice without expecting instant results.",link:"/pages/feminization-guide",label:"Read the adult feminization guide"},
+        playful:{title:"Playful Explorer",body:"Your answers lean toward variety and experimentation. Keep a private style journal with looks you liked, what felt comfortable, and what you would change next time.",link:"/pages/adult-sissy-training",label:"Read the adult sissy training guide"}
       };
       document.getElementById("styleQuiz").addEventListener("submit",function(e){
         e.preventDefault();const data=new FormData(this);const scores={classic:0,soft:0,glam:0,playful:0};
@@ -177,10 +184,10 @@
       });
       document.getElementById("resetStyle").addEventListener("click",()=>document.getElementById("styleResult").classList.remove("visible"));
       const startCopy={
-        wardrobe:["Start with wardrobe basics","Learn about fit, fabrics, sizing, care, and building a small set of versatile outfits. Make comfort and practicality your first criteria.","../pages/feminization-guide.html","Read the adult feminization guide"],
-        confidence:["Start with personal reflection","Write down what you want to explore, what you do not want, and which settings feel comfortable. Your preferences can change over time.","../pages/feminization-guide.html","Read the adult feminization guide"],
-        routine:["Start with a realistic routine","Choose one small activity, decide when it fits your week, and review whether it remains comfortable. Avoid escalating time or intensity just to meet an arbitrary target.","../pages/adult-sissy-training.html","Read the adult sissy training guide"],
-        program:["Start with the curriculum overview","Read the phase descriptions and decide whether the 60-day format suits your goals. You can skip, adapt, or stop at any point.","../pages/adult-roleplay-guide.html","Read the adult roleplay boundaries guide"]
+        wardrobe:["Start with wardrobe basics","Learn about fit, fabrics, sizing, care, and building a small set of versatile outfits. Make comfort and practicality your first criteria.","/pages/feminization-guide","Read the adult feminization guide"],
+        confidence:["Start with personal reflection","Write down what you want to explore, what you do not want, and which settings feel comfortable. Your preferences can change over time.","/pages/feminization-guide","Read the adult feminization guide"],
+        routine:["Start with a realistic routine","Choose one small activity, decide when it fits your week, and review whether it remains comfortable. Avoid escalating time or intensity just to meet an arbitrary target.","/pages/adult-sissy-training","Read the adult sissy training guide"],
+        program:["Start with the curriculum overview","Read the phase descriptions and decide whether the 60-day format suits your goals. You can skip, adapt, or stop at any point.","/pages/adult-roleplay-guide","Read the adult roleplay boundaries guide"]
       };
       document.getElementById("startQuiz").addEventListener("submit",function(e){
         e.preventDefault();const r=startCopy[new FormData(this).get("focus")];const box=document.getElementById("startResult");
@@ -191,5 +198,6 @@
       checks.forEach(x=>x.addEventListener("change",update));
     })();
   </script>
+<script>document.getElementById('pickQuiz').addEventListener('submit',function(e){e.preventDefault();var p=[].slice.call(this.querySelectorAll('input:checked'));var o=document.getElementById('pickResult');o.textContent='';if(!p.length){o.textContent='Tick at least one box.';return}p.forEach(function(i){var a=document.createElement('a');a.href=i.dataset.href;a.textContent=i.dataset.name;var d=document.createElement('p');d.appendChild(a);o.appendChild(d)})})</script>
 </body>
 </html>
