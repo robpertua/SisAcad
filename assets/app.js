@@ -16,6 +16,9 @@
     const gate = document.getElementById('ageGate');
     if (gate && localStorage.getItem('sa_age_verified') === 'true') {
       gate.classList.add('hidden');
+    } else if (gate) {
+      setPageInert(true);
+      gate.querySelector('button')?.focus();
     }
     updateProgressUI();
   });
@@ -24,7 +27,16 @@
     localStorage.setItem('sa_age_verified', 'true');
     const gate = document.getElementById('ageGate');
     if (gate) gate.classList.add('hidden');
+    document.documentElement.classList.add('age-ok');
+    setPageInert(false);
+    document.dispatchEvent(new Event('sa:age-confirmed'));
   };
+
+  // Keep keyboard and screen reader focus inside the age gate until it is answered
+  function setPageInert(on) {
+    document.querySelectorAll('body > .site-header, body > main, body > .site-footer, body > .skip-link')
+      .forEach(el => { el.inert = on; });
+  }
 
   // Progress tracking
   window.getCompletedDays = function() {
@@ -81,6 +93,12 @@
       rankProgressFill.style.width = rankPct + '%';
     }
 
+    document.querySelectorAll('[data-reg]').forEach(cell => {
+      const done = list.includes(Number(cell.dataset.reg));
+      cell.classList.toggle('done', done);
+      cell.setAttribute('aria-label', 'Day ' + cell.dataset.reg + (done ? ', completed' : ''));
+    });
+
     // Update lesson button if on lesson page
     const dayBtn = document.getElementById('completeDayBtn');
     if (dayBtn) {
@@ -129,7 +147,7 @@
     const btn = document.getElementById('continueBtn');
     if (btn && done.length) {
       const next = Math.min(60, Math.max(...done) + 1);
-      btn.href = 'days/day-' + String(next).padStart(2, '0') + '.html';
+      btn.href = '/days/day-' + String(next).padStart(2, '0');
       btn.textContent = 'Continue with Day ' + next;
       btn.hidden = false;
     }
@@ -173,6 +191,11 @@
 
   // Responsive ad placements: one banner, one viewport-appropriate vertical unit, native, social and capped popunder.
   function initSissyAds() {
+    // No ad or tracker scripts until the visitor has confirmed they are 18+
+    if (!document.documentElement.classList.contains('age-ok')) {
+      document.addEventListener('sa:age-confirmed', initSissyAds, { once: true });
+      return;
+    }
     const config = window.SISSY_AD_CONFIG || {};
     if (!config.enabled || window.__saAdsInitialized) return;
     window.__saAdsInitialized = true;
@@ -340,7 +363,7 @@
     const figure = document.createElement('figure');
     figure.className = 'lesson-secondary-visual';
     const img = document.createElement('img');
-    img.src = '../assets/images/days/day-' + String(day).padStart(2, '0') + '-second.webp';
+    img.src = '/assets/images/days/day-' + String(day).padStart(2, '0') + '-second.webp';
     img.alt = 'Additional Day ' + day + ' lesson visual';
     img.loading = 'lazy';
     img.decoding = 'async';
