@@ -359,9 +359,11 @@
       return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     };
 
-    document.addEventListener('click', () => {
+    document.addEventListener('click', e => {
       // Ads are never eligible until the visitor has passed the age gate.
       if (!document.documentElement.classList.contains('age-ok')) return;
+      // Privacy, menu and search controls never open an ad
+      if (e.target.closest?.('[data-no-pop]')) return;
 
       let state;
       try {
@@ -439,3 +441,55 @@
   window.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.moodboard').forEach(section => section.remove());
   });
+
+// Quick exit, clear-my-data and the mobile menu, added on every page
+(function () {
+  const text = {
+    en: { menu: 'Menu', exit: 'Quick exit', clear: 'Clear my data', ask: 'Delete your progress, journal entries and settings from this browser? This cannot be undone.' },
+    es: { menu: 'Menú', exit: 'Salida rápida', clear: 'Borrar mis datos', ask: '¿Borrar tu progreso, tu diario y tus ajustes de este navegador? No se puede deshacer.' },
+    de: { menu: 'Menü', exit: 'Schnell verlassen', clear: 'Meine Daten löschen', ask: 'Fortschritt, Tagebuch und Einstellungen aus diesem Browser löschen? Das lässt sich nicht rückgängig machen.' }
+  };
+  const t = text[document.documentElement.lang.slice(0, 2)] || text.en;
+  const button = (label, className) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = className;
+    b.textContent = label;
+    b.setAttribute('data-no-pop', '');
+    return b;
+  };
+
+  // replace() keeps the Back button from returning here
+  const exit = button(t.exit, 'quick-exit');
+  exit.addEventListener('click', () => location.replace('https://www.google.com'));
+  document.body.appendChild(exit);
+
+  const footer = document.querySelector('.footer-links');
+  if (footer) {
+    const clear = button(t.clear, 'clear-data');
+    clear.addEventListener('click', () => {
+      if (!confirm(t.ask)) return;
+      Object.keys(localStorage).filter(k => k.startsWith('sa_')).forEach(k => localStorage.removeItem(k));
+      location.replace('/');
+    });
+    footer.appendChild(clear);
+  }
+
+  const header = document.querySelector('.site-header');
+  const nav = header && header.querySelector('.nav-links');
+  if (!nav) return;
+  const menu = button(t.menu, 'menu-toggle');
+  nav.id = 'siteMenu';
+  menu.setAttribute('aria-controls', 'siteMenu');
+  const set = open => {
+    header.classList.toggle('menu-open', open);
+    menu.setAttribute('aria-expanded', String(open));
+  };
+  set(false);
+  menu.addEventListener('click', () => set(!header.classList.contains('menu-open')));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && header.classList.contains('menu-open')) { set(false); menu.focus(); }
+  });
+  nav.before(menu);
+  header.classList.add('has-menu');
+})();

@@ -6,6 +6,9 @@
   <link rel="preload" href="/assets/fonts/bodoni-moda-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
   <meta name="theme-color" content="#1b1020" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/assets/icons/icon-180.png" />
+  <meta name="apple-mobile-web-app-title" content="Academy" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sissy Academy Guides: Training, LGBTQ+, Games & Fandom</title>
   <meta name="description" content="Browse adult guides on sissy training, LGBTQ+ terminology, trans and femboy style, furry fandom, games, character design and personal presentation." />
@@ -63,9 +66,14 @@
   <nav class="breadcrumbs"><a href="/">Home</a> / <strong>Guides, Collections &amp; Core Protocols</strong></nav>
   <article class="lesson-body">
     <span class="hero-eyebrow">Academy Reference Manual</span>
-    <h1>Adult Sissy Training Guides &amp; Core Protocols</h1>\n    <img class="academy-editorial-image" src="/assets/images/academy-hero.svg" alt="Sissy Academy editorial artwork in dark plum and rose tones" loading="eager" decoding="async" width="1200" height="675" />
+    <h1>Adult Sissy Training Guides &amp; Core Protocols</h1>
+    <img class="academy-editorial-image" src="/assets/images/academy-hero.svg" alt="Sissy Academy editorial artwork in dark plum and rose tones" loading="eager" decoding="async" width="1200" height="675" />
     <p>This adult-focused reference manual supports the Sissy Academy 60-day training and feminization curriculum with structured lessons, roleplay themes, and practical reference material.</p>
 
+    <div class="guide-search" data-no-pop>
+      <input type="search" id="guideSearch" placeholder="Search all guides" aria-label="Search all guides" autocomplete="off" />
+      <ul id="guideResults" aria-live="polite"></ul>
+    </div>
     <h2>1. Beginner Path (Days 1–10)</h2>
     <p>New trainees must never skip ahead. Start at <a href="/days/day-01">Day 1: Admit What You Are</a> and complete each daily lock-in note before advancing to <a href="/days/day-10">Day 10: Phase 1 Lock-In</a>.</p>
 
@@ -125,6 +133,7 @@
   </footer>
 
   <script src="/assets/app.js"></script>
+  <script src="/assets/guide-search.js"></script>
   
 </body>
 </html>
