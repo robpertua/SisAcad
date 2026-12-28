@@ -2,13 +2,13 @@
 
 Configured publisher placements:
 
-- **468×60 banner** — supplied zone: b949501a7617d345dc2701d47ab7cf39.
-- **160×600 desktop vertical** — supplied zone: e3def0b017c46f2216e05be0c5db91e8, on viewports at least 900px wide.
-- **160×300 mobile/tablet vertical** — supplied zone: 0ed561616d9ca401d4d20a14c3f01f6f, below 900px. The zone ID typo has been corrected.
-- **Native banner** — container ID and script zone: 44e643f3da8e1de9eae785bcec8068ef.
-- **Social Bar** — script hosted at sufae.com.
-- **Popunder** — script hosted at carwheelcn.com, armed on first user interaction and capped at one load per browser every 24 hours.
-- **Smart Link** — a labeled sponsored link to the supplied smartlink URL; it is not a display-ad slot.
+- **468×60 banner** — zone b949501a7617d345dc2701d47ab7cf39. Placed after the page introduction, on screens 520px and wider.
+- **160×600 vertical** — zone e3def0b017c46f2216e05be0c5db91e8, from 900px wide. A side rail on article pages from 1220px, otherwise in the content.
+- **160×300 vertical** — zone 0ed561616d9ca401d4d20a14c3f01f6f, below 900px, midway through the content.
+- **Native banner** — zone 44e643f3da8e1de9eae785bcec8068ef. After the article, before related guides.
+- **Sponsored card** — the Smart Link URL in a small closable card. Shows after 40 seconds or 60% scroll, at most once per 24 hours, and opens a tab only on click. Settings are in assets/ads-config.js.
+
+The Social Bar and popunder have been removed. About, contact, privacy, disclaimer and 404 pages carry no ads.
 
 ## Empty-slot handling
 

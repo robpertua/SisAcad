@@ -454,16 +454,6 @@ footer.site-footer {
 .sa-ad-skyscraper .sa-ad-mount { width: 160px; }
 .sa-ad-native { width: min(calc(100% - 28px), 760px); min-height: 110px; }
 .sa-native-mount { width: 100%; min-height: 90px; }
-.sa-ad-smart-link { width: auto; min-height: 0; }
-.sa-ad-smart-link a {
-  display: inline-block;
-  padding: 8px 14px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  color: var(--text-muted);
-  font-size: .82rem;
-  text-decoration: underline;
-}
 @media (max-width: 560px) {
   .sa-ad-leaderboard .sa-ad-mount { width: min(468px, calc(100vw - 44px)); }
   .sa-ad-skyscraper { margin: 18px auto; }
@@ -554,3 +544,13 @@ legend{margin-bottom:10px}
 .start-line{margin-top:18px;font-size:.95rem;max-width:56ch}
 #sissy-quiz{margin-bottom:24px}
 .lesson-body h1{line-height:1.15;font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:16px}
+
+/* Side rail for the vertical ad on wide article pages */
+.article-wrap { position: relative; }
+.sa-ad-rail { position: absolute; top: 36px; bottom: 64px; left: calc(100% + 8px); width: 176px; }
+.sa-ad-rail .sa-ad-skyscraper { position: sticky; top: 90px; margin: 0; max-width: none; width: 176px; }
+
+/* Small closable sponsored card */
+.sa-promo { position: fixed; right: 16px; bottom: 16px; z-index: 90; width: min(280px, calc(100vw - 32px)); padding: 14px 16px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.sa-promo p { margin: 4px 0 10px; font-size: .9rem; line-height: 1.5; padding-right: 24px; }
+.sa-promo-close { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; border: 0; background: none; color: var(--text-muted); font-size: 1.5rem; line-height: 1; cursor: pointer; }
