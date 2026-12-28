@@ -306,8 +306,8 @@
       else if (footer) footer.before(nativeSlot);
     }
 
-    // 4. Sponsored card: small, closable, never opens anything unless the visitor clicks it.
-    initPromoCard(config.promo);
+    // 4. True click-triggered popunder, limited per browser using localStorage.
+    initPopunder(config.popunder);
   }
 
   function initPromoCard(promo) {
@@ -342,6 +342,53 @@
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     timer = setTimeout(show, Math.max(10, Number(promo.delaySeconds) || 40) * 1000);
+  }
+
+  // True popunder: opens the configured Smart Link only from a real visitor click.
+  // Browser popup policies may block it; when allowed, return focus to the site tab.
+  function initPopunder(popunder) {
+    if (!popunder?.enabled || !/^https:\/\//.test(popunder.url || '')) return;
+
+    const dailyLimit = Math.max(1, Number(popunder.maxPerDay) || 3);
+    const intervalMs = Math.max(1, Number(popunder.intervalMinutes) || 5) * 60 * 1000;
+    const storageKey = 'sa_popunder_state_v1';
+    const localDay = () => {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    };
+
+    document.addEventListener('click', () => {
+      // Ads are never eligible until the visitor has passed the age gate.
+      if (!document.documentElement.classList.contains('age-ok')) return;
+
+      let state;
+      try {
+        state = JSON.parse(localStorage.getItem(storageKey) || '{}');
+      } catch (e) {
+        return; // Fail closed if frequency-cap storage is unavailable.
+      }
+
+      const today = localDay();
+      if (state.day !== today) state = { day: today, count: 0, lastAt: 0 };
+      const now = Date.now();
+      if (state.count >= dailyLimit || (state.lastAt && now - state.lastAt < intervalMs)) return;
+
+      // Save the cap before opening so popup blockers cannot cause repeated attempts.
+      state.count += 1;
+      state.lastAt = now;
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(state));
+      } catch (e) {
+        return;
+      }
+
+      // This call runs directly inside the user's click gesture.
+      const popup = window.open(popunder.url, '_blank');
+      if (popup) {
+        try { popup.opener = null; } catch (e) {}
+        try { window.focus(); } catch (e) {}
+      }
+    }, true);
   }
 
   // Load the separate configuration file relative to this app.js, regardless of page depth.
