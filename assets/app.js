@@ -16,6 +16,8 @@
     const gate = document.getElementById('ageGate');
     if (gate && localStorage.getItem('sa_age_verified') === 'true') {
       gate.classList.add('hidden');
+      document.documentElement.classList.add('age-ok');
+      setPageInert(false);
     } else if (gate) {
       setPageInert(true);
       gate.querySelector('button')?.focus();
