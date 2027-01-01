@@ -462,7 +462,12 @@
   // replace() keeps the Back button from returning here
   const exit = button(t.exit, 'quick-exit');
   exit.addEventListener('click', () => location.replace('https://www.google.com'));
-  document.body.appendChild(exit);
+  // Live in the sticky header so it is always reachable and never covers page content.
+  // Pages without a header keep the floating button.
+  const bar = document.querySelector('.site-header .nav-bar');
+  const actions = document.createElement('div');
+  actions.className = 'header-actions';
+  if (bar) { bar.appendChild(actions); actions.appendChild(exit); } else { document.body.appendChild(exit); }
 
   const footer = document.querySelector('.footer-links');
   if (footer) {
@@ -490,6 +495,39 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && header.classList.contains('menu-open')) { set(false); menu.focus(); }
   });
-  nav.before(menu);
+  actions.appendChild(menu);
   header.classList.add('has-menu');
+})();
+
+
+// "On this page" contents list on long guides, and the progress panel on the homepage
+(function () {
+  const labels = { en: 'On this page', es: 'En esta página', de: 'Auf dieser Seite' };
+  const label = labels[document.documentElement.lang.slice(0, 2)] || labels.en;
+  const slug = s => s.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9\u00c0-\u024f]+/g, '-').replace(/^-+|-+$/g, '') || 'section';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const body = document.querySelector('.lesson-body');
+    if (body && location.pathname.indexOf('/days/') === -1) {
+      const skip = /^(related guides|sources|research and further reading|sources and further reading)$/i;
+      const heads = Array.from(body.querySelectorAll('h2')).filter(h => !skip.test(h.textContent.trim()) && !h.closest('nav, aside'));
+      if (heads.length >= 5 && heads[0]) {
+        const used = new Set(Array.from(document.querySelectorAll('[id]')).map(e => e.id));
+        const items = heads.map(h => {
+          if (!h.id) { let id = slug(h.textContent), n = 2, base = id; while (used.has(id)) id = base + '-' + n++; h.id = id; used.add(id); }
+          return '<li><a href="#' + h.id + '">' + h.innerHTML.replace(/<[^>]+>/g, '') + '</a></li>';
+        });
+        const toc = document.createElement('details');
+        toc.className = 'toc';
+        toc.open = window.matchMedia('(min-width: 769px)').matches;
+        toc.innerHTML = '<summary>' + label + '</summary><ol>' + items.join('') + '</ol>';
+        heads[0].before(toc);
+      }
+    }
+
+    const panel = document.getElementById('trackerPanel');
+    if (panel) {
+      try { if (JSON.parse(localStorage.getItem('sa_completed_days') || '[]').length > 0) panel.open = true; } catch (e) {}
+    }
+  });
 })();
