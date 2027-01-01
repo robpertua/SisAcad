@@ -200,7 +200,7 @@ footer.site-footer {
 }
 
 /* --- additions --- */
-.skip-link{position:absolute;left:-999px;top:8px;background:var(--plum);color:#fff;padding:8px 14px;border-radius:8px;z-index:1000}
+.skip-link{position:absolute;left:-999px;top:8px;background:var(--plum);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:1000}
 .skip-link:focus{left:8px}
 .lesson-hero{margin:0 0 22px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border)}
 .lesson-hero img{display:block;width:100%;height:auto}
@@ -572,3 +572,57 @@ legend{margin-bottom:10px}
   .has-menu.menu-open .nav-links{display:flex;flex-direction:column;align-items:stretch;overflow:auto;max-height:70vh;white-space:normal}
   .has-menu.menu-open .nav-links a,.has-menu.menu-open .nav-links .btn{min-height:44px;padding:11px 14px}
 }
+
+
+/* --- Design refinements (Jan 2027) --- */
+/* Header: quick exit and menu share one row with the brand */
+.header-actions{display:flex;align-items:center;gap:8px}
+.header-actions .quick-exit{position:static;min-height:38px;padding:6px 14px;font-size:.85rem;border-radius:var(--radius);border-color:transparent}
+.header-actions .menu-toggle{min-height:38px}
+@media(max-width:768px){
+  .has-menu .nav-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px}
+  .has-menu .brand{grid-column:1;min-width:0}
+  .has-menu .header-actions{grid-column:2}
+  .has-menu .nav-links{grid-column:1/-1}
+  .has-menu .menu-toggle{align-self:auto;min-height:38px;padding:6px 14px}
+}
+@media(max-width:520px){.brand-badge{display:none}.header-actions .quick-exit{padding:6px 10px}}
+.site-footer{padding-bottom:32px}
+
+/* Form fields follow the theme */
+input[type=text],input[type=number],input[type=email],input[type=search],input[type=url],select,textarea{font:inherit;color:var(--text);background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius);padding:9px 12px;min-height:44px}
+input[type=number]{width:7em}
+textarea{width:100%;line-height:1.5}
+
+/* Homepage hero: shorter headline, quick paths instead of a link paragraph */
+.hero h1{font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.12}
+.hero p.lead{font-size:1.08rem;line-height:1.6}
+.quick-paths{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px;max-width:60ch}
+.quick-paths span{color:var(--text-muted);font-size:.9rem;margin-right:4px}
+.quick-paths a{padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface-alt);color:var(--text);font-size:.88rem;line-height:1.4}
+.quick-paths a:hover{border-color:var(--rose);color:var(--rose);text-decoration:none}
+
+/* Progress panel is collapsed until there is progress */
+details.tracker-panel>summary.tracker-top{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.tracker-panel>summary::-webkit-details-marker{display:none}
+details.tracker-panel>summary.tracker-top::after{content:'\25BE';margin-left:8px;color:var(--text-muted);transition:transform .2s}
+details.tracker-panel[open]>summary.tracker-top::after{transform:rotate(180deg)}
+details.tracker-panel[open]>summary.tracker-top{margin-bottom:12px}
+details.tracker-panel>summary.tracker-top>span{margin-left:auto}
+
+/* Guide pictures: shorter banner, softer in dark mode */
+.academy-editorial-image{aspect-ratio:21/9;max-height:300px}
+[data-theme="dark"] .academy-editorial-image{filter:brightness(.82) saturate(.92)}
+
+/* Contents list on long guides */
+.toc{margin:20px 0 28px;padding:14px 18px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface-alt)}
+.toc summary{cursor:pointer;font-weight:700;color:var(--plum-dark);min-height:32px;display:flex;align-items:center}
+.toc ol{margin:10px 0 2px 1.2em;display:grid;gap:4px}
+.toc a{color:var(--text)}
+.toc a:hover{color:var(--rose)}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.lesson-body h2[id]{scroll-margin-top:96px}
+
+details.tracker-panel:not([open]){padding-top:0;padding-bottom:0}
+details.tracker-panel:not([open])>summary.tracker-top{margin:0;padding:16px 0}

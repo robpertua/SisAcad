@@ -70,13 +70,13 @@
     <div>
       <span class="hero-eyebrow">18+ Guides · Style · Games · Fandom · 60-Day Program</span>
       <h1>Sissy Academy: Adult Guides, Games &amp; Community Topics</h1>
-      <p class="lead">An 18+ resource for adults exploring sissy training, feminine presentation, LGBTQ+ culture, trans and femboy style, furry fandom, games and interactive entertainment—alongside our optional 60-day curriculum.</p>
+      <p class="lead">An 18+ resource for adults: guides on feminine presentation, trans and femboy style, LGBTQ+ culture, fandom and games, plus an optional 60-day program.</p>
       <div style="display:flex; gap:12px; flex-wrap:wrap;">
         <a class="btn btn-primary" href="/days/day-01">Start Day 1 Training</a>
         <a class="btn btn-outline" href="/pages/program">Read Program Rules</a>
         <a class="btn btn-outline" id="continueBtn" href="/days/day-01" hidden>Continue where you left off</a>
       </div>
-      <p class="start-line">New here? Read <a href="/pages/how-to-be-a-sissy">how to be a sissy</a>, pick from <a href="/pages/sissy-tasks">30 sissy tasks</a>, or set up a <a href="/pages/private-sissy-routine">private routine</a>. Curious about the term? Read <a href="/pages/what-is-sissification">what sissification means</a>. You can also browse our <a href="/pages/trans-lgbtq-guides">trans and LGBTQ+ guides</a>.</p>
+      <nav class="quick-paths" aria-label="Start here"><span>New here?</span><a href="/pages/how-to-be-a-sissy">How to be a sissy</a><a href="/pages/what-is-sissification">What sissification means</a><a href="/pages/sissy-tasks">30 sissy tasks</a><a href="/pages/private-sissy-routine">Private routine</a><a href="/pages/trans-lgbtq-guides">Trans &amp; LGBTQ+ guides</a></nav>
     </div>
     <div class="hero-card">
       <img src="/assets/images/academy-hero.svg" alt="Cinematic Sissy Academy editorial illustration in dark plum and rose tones" />
@@ -85,11 +85,11 @@
 </section>
 
 <div class="container">
-  <section class="tracker-panel" aria-label="Training Progress">
-    <div class="tracker-top">
+  <details class="tracker-panel" id="trackerPanel">
+    <summary class="tracker-top">
       <strong style="color:var(--plum-dark);">Your 60-Day Obedience Progress</strong>
       <span id="progressLabel" style="font-weight:700; color:var(--rose);">0 of 60 Days Completed (0%)</span>
-    </div>
+    </summary>
     <div class="tracker-tools"><button class="btn btn-outline btn-sm" onclick="exportProgress()">Export progress</button> <label class="btn btn-outline btn-sm">Import progress<input type="file" accept="application/json" hidden onchange="importProgress(this)" /></label> <span id="streakLabel" class="muted-note"></span></div>
     <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
     <nav class="register" aria-label="Jump to a day">
@@ -103,7 +103,7 @@
       <div class="rank-top"><div><span class="rank-kicker">Current Academy Rank</span><strong id="rankLabel">Candidate</strong></div><span id="rankProgressLabel">Next rank: Initiate · 10 days</span></div>
       <div class="rank-track"><span id="rankProgressFill"></span></div>
     </div>
-  </section>
+  </details>
 
   <section class="tracker-panel" aria-label="Interactive Academy Tools">
     <div class="tracker-top"><strong style="color:var(--plum-dark);">Explore more than the 60-day curriculum</strong><span class="hero-eyebrow">New · Interactive tools</span></div>
